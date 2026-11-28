@@ -1,7 +1,8 @@
 <script>
+    import { onDestroy, untrack } from "svelte";
     import { cubicInOut } from "svelte/easing";
+    import { Tween } from "svelte/motion";
     import { MediaQuery } from "svelte/reactivity";
-    import { fade, fly } from "svelte/transition";
     import { getI18n } from "./i18n";
     import { IconClose } from "./icons";
     import { modal } from "./modal";
@@ -20,21 +21,100 @@
     ];
 
     const reducedMotion = new MediaQuery("(prefers-reduced-motion: reduce)", true);
+    const hover = new MediaQuery("(any-hover: hover)", false);
     const motionDuration = $derived(reducedMotion.current ? 0 : 320);
+    const canPreview = $derived(hover.current && !reducedMotion.current);
     const projects = $derived(getPortfolioProjects($t));
-    let isOpen = $state(false);
-    let isClosing = $state(false);
-    const isActive = $derived(isOpen || isClosing);
+    const reveal = new Tween(0, { easing: cubicInOut });
+    const shade = new Tween(0, { easing: cubicInOut });
+    let phase = $state("closed");
+    let hoverTimer;
+    let hoverOpening;
+    let tab;
+    const isActive = $derived(phase === "open" || phase === "closing");
 
-    function openCv(event) {
-        event.currentTarget.focus({ preventScroll: true });
-        isOpen = true;
+    $effect(() => {
+        if (!canPreview) untrack(cancelPreview);
+        else if (phase === "preview" && reveal.current >= 0.75) untrack(openCv);
+    });
+
+    onDestroy(clearHoverTimer);
+
+    function clearHoverTimer() {
+        clearTimeout(hoverTimer);
+        hoverTimer = undefined;
     }
 
-    function closeCv() {
-        if (!isOpen) return;
-        isClosing = true;
-        isOpen = false;
+    function schedulePreview(event) {
+        if (!canPreview || phase !== "closed" || hoverTimer !== undefined) return;
+        if ((event.pointerType !== "mouse" && event.pointerType !== "pen") || event.buttons !== 0) return;
+
+        const pointerId = event.pointerId;
+        hoverTimer = setTimeout(async () => {
+            hoverTimer = undefined;
+            const opening = { pointerId, keepOpenAt: Infinity };
+            hoverOpening = opening;
+            phase = "preview";
+            await reveal.set(1, { duration: motionDuration });
+            opening.keepOpenAt = performance.now() + 200;
+        }, 150);
+    }
+
+    function cancelPreview() {
+        clearHoverTimer();
+        if (phase !== "preview") return;
+
+        hoverOpening = undefined;
+        phase = "closed";
+        reveal.set(0, { duration: motionDuration / 2 });
+    }
+
+    function openCv(event) {
+        clearHoverTimer();
+        if (isActive) return;
+
+        if (event) {
+            hoverOpening = undefined;
+            event.currentTarget.focus({ preventScroll: true });
+        }
+        phase = "open";
+        if (reveal.target !== 1) reveal.set(1, { duration: motionDuration });
+        shade.set(1, { duration: motionDuration * (1 - reveal.current) });
+    }
+
+    async function closeCv() {
+        if (phase !== "open") return;
+
+        hoverOpening = undefined;
+        phase = "closing";
+        await Promise.all([
+            reveal.set(0, { duration: motionDuration }),
+            shade.set(0, { duration: motionDuration }),
+        ]);
+        phase = "closed";
+    }
+
+    function canCancelHoverOpening(event) {
+        return hoverOpening?.pointerId === event.pointerId && performance.now() < hoverOpening.keepOpenAt;
+    }
+
+    function closeOnHoverLeave(event) {
+        if (canCancelHoverOpening(event)) closeCv();
+    }
+
+    function closeOnBackdropHover(event) {
+        if (event.target !== event.currentTarget || !canCancelHoverOpening(event)) return;
+
+        const { left, right, top, bottom } = tab.getBoundingClientRect();
+        const { clientX, clientY } = event;
+        const overTab = clientX >= left && clientX < right && clientY >= top && clientY < bottom;
+        if (overTab && Number(getComputedStyle(tab).opacity) > 0) return;
+
+        closeCv();
+    }
+
+    function attachModal(dialog) {
+        return modal(dialog).destroy;
     }
 
     function cancelCv(event) {
@@ -55,36 +135,51 @@
     }
 </script>
 
-<div class="cv-tab" class:is-hidden={isActive}>
-    <button
-        type="button"
-        class="cv-trigger"
-        aria-haspopup="dialog"
-        aria-expanded={isActive}
-        aria-controls={isActive ? "cv-drawer" : undefined}
-        onclick={openCv}
-    >{$t("cv.title")}</button>
+<div
+    class="cv-handle"
+    role="presentation"
+    class:is-previewing={phase === "preview"}
+    style:--cv-reveal={reveal.current}
+    onpointerleave={cancelPreview}
+    onpointercancel={cancelPreview}
+>
+    <div class="cv-tab" class:is-hidden={phase === "open"} bind:this={tab}>
+        <button
+            type="button"
+            class="cv-trigger"
+            aria-haspopup="dialog"
+            aria-expanded={isActive}
+            aria-controls={isActive ? "cv-drawer" : undefined}
+            onpointermove={schedulePreview}
+            onpointerdown={clearHoverTimer}
+            onclick={openCv}
+        >{$t("cv.title")}</button>
+    </div>
 </div>
 
-{#if isOpen}
+{#if phase !== "closed" || reveal.current > 0}
     <dialog
         id="cv-drawer"
         class="cv-modal"
+        class:is-preview={!isActive}
+        inert={!isActive}
         aria-labelledby="cv-drawer-title"
-        use:modal
+        {@attach isActive ? attachModal : undefined}
         oncancel={cancelCv}
         onclick={closeOnBackdrop}
+        onpointermove={closeOnBackdropHover}
+        onpointerleave={closeOnHoverLeave}
+        onpointercancel={closeOnHoverLeave}
     >
         <div
             class="cv-shade"
             aria-hidden="true"
-            transition:fade={{ duration: motionDuration, easing: cubicInOut }}
+            style:opacity={shade.current}
         ></div>
 
         <div
             class="cv-drawer"
-            transition:fly={{ x: "100%", opacity: 1, duration: motionDuration, easing: cubicInOut }}
-            onoutroend={() => (isClosing = false)}
+            style:transform={`translateX(${(1 - reveal.current) * 100}%)`}
         >
             <header class="cv-header">
                 <h2 id="cv-drawer-title" data-modal-title tabindex="-1">{$t("cv.title")}</h2>
@@ -179,17 +274,34 @@
 {/if}
 
 <style>
-    .cv-tab {
+    .cv-handle,
+    .cv-modal {
+        --cv-panel-width: min(53.75rem, 100vw);
+    }
+
+    .cv-handle {
         position: fixed;
-        inset-inline-end: 0;
+        inset: 0 auto 0 100vw;
+        z-index: 52;
+        width: var(--cv-panel-width);
+        transform: translateX(calc(-100% * var(--cv-reveal)));
+        pointer-events: none;
+    }
+
+    .cv-handle.is-previewing {
+        pointer-events: auto;
+    }
+
+    .cv-tab {
+        position: absolute;
+        right: 100%;
         top: 43%;
-        z-index: 45;
         display: flex;
+        width: max-content;
     }
 
     .cv-tab.is-hidden {
         opacity: 0;
-        pointer-events: none;
     }
 
     .cv-trigger {
@@ -201,9 +313,11 @@
         font-weight: 700;
         letter-spacing: 0.02em;
         text-transform: uppercase;
+        pointer-events: auto;
     }
 
-    .cv-trigger:hover {
+    .cv-trigger:hover,
+    .cv-handle.is-previewing .cv-trigger {
         background: var(--color-ink);
     }
 
@@ -224,6 +338,13 @@
         background: transparent;
     }
 
+    .cv-modal.is-preview {
+        display: block;
+        width: 100vw;
+        z-index: 51;
+        pointer-events: none;
+    }
+
     .cv-shade {
         position: absolute;
         inset: 0;
@@ -235,11 +356,12 @@
         --cv-gutter: clamp(1.3125rem, 5vw, 3rem);
         position: absolute;
         inset: 0 0 0 auto;
-        width: min(53.75rem, 100%);
+        width: var(--cv-panel-width);
         overflow-y: auto;
         overscroll-behavior: contain;
         background: var(--color-paper);
         color: var(--color-ink);
+        box-shadow: -1px 0 var(--color-rule);
     }
 
     .cv-header {
@@ -424,7 +546,8 @@
 
     @media (max-width: 767px) {
         .cv-tab {
-            inset: auto 0 0;
+            inset: auto 100% 0 auto;
+            width: 100vw;
             justify-content: flex-end;
             border-top: 1px solid var(--color-rule);
             background: var(--color-paper);
