@@ -86,6 +86,13 @@
         "download": "Descargar PDF (EN)",
         "showDetails": "Ver funciones",
         "hideDetails": "Ocultar funciones",
+        "index": {
+            "title": "Índice del currículum",
+            "experience": "Experiencia",
+            "skills": "Tecnologías",
+            "education": "Formación",
+            "projects": "Proyectos"
+        },
         "experience": {
             "title": "Experiencia profesional",
             "accenture": {
@@ -108,6 +115,27 @@
                     "Di soporte de software y hardware al personal académico y administrativo. Instalé, configuré y mantuve equipos informáticos y software."
                 ]
             }
+        },
+        "skills": {
+            "title": "Tecnologías e idiomas",
+            "entries": [
+                { "label": "Backend", "value": "Java, Spring Framework, Spring Boot, Java Servlets, Node.js, PHP (Laravel)" },
+                { "label": "APIs e integración", "value": "APIs REST, SOAP" },
+                { "label": "Bases de datos", "value": "IBM Db2, PostgreSQL, Oracle, MongoDB, SQL" },
+                { "label": "Frontend", "value": "JavaScript, TypeScript, Angular, React, JSP, Ionic" },
+                { "label": "DevOps y cloud", "value": "Git, Docker, Jenkins, Linux, AWS, Microsoft Azure" },
+                { "label": "Trabajo en equipo", "value": "Agile, Scrum, revisión de código, CI/CD, Jira, Confluence" },
+                { "label": "Idiomas", "value": "Español y valenciano (nativos), inglés (C1)" }
+            ]
+        },
+        "education": {
+            "title": "Formación",
+            "entries": [
+                { "title": "Máster de Formación Profesional en Inteligencia Artificial y Big Data", "dates": "sep. 2026 – jun. 2027 (previsto)" },
+                { "title": "Técnico Superior en Desarrollo de Aplicaciones Web (DAW)", "dates": "sep. 2023 – jun. 2025" },
+                { "title": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)", "dates": "sep. 2023 – jun. 2025" },
+                { "title": "Técnico en Sistemas Microinformáticos y Redes (SMR)", "dates": "sep. 2021 – jun. 2023" }
+            ]
         }
     },
     "projects": {
@@ -121,28 +149,36 @@
         "openPdf": "Abrir documento PDF",
         "items": {
             "outreal": {
+                "summary": "Aplicación móvil para encontrar planes y conocer gente cerca, con mapa y avisos de proximidad.",
                 "description": "Una aplicación móvil para encontrar planes y conocer gente cerca. Incluye un mapa, avisos de proximidad y un sistema de confianza entre usuarios."
             },
             "hospitalXyz": {
                 "title": "Recorridos virtuales de guiado intrahospitalario",
+                "summary": "Recorrido 3D hasta radiodiagnóstico para preparar la visita al Hospital Dr. Balmis.",
                 "description": "Un recorrido 3D por el hospital para que los pacientes puedan conocer el trayecto hasta radiodiagnóstico antes de su visita. Un proyecto colaborativo del Hospital Dr. Balmis, el CIPFP Canastell y el IES San Vicente."
             },
             "trickyMansion": {
+                "summary": "Plataformas en 2D con niveles generados proceduralmente, publicado en Google Play e itch.io.",
                 "description": "Un plataformas 2D con niveles generados aleatoriamente, enemigos y trampas. Desarrollado con Unity y publicado en Google Play e itch.io."
             },
             "pseudoBlocks": {
+                "summary": "Entorno de programación por bloques con lexer y parser propios.",
                 "description": "Un entorno de programación por bloques hecho con C# y WinForms. Incluye un lexer y un parser propios para interpretar las instrucciones."
             },
             "clumsyMimics": {
+                "summary": "Videojuego premiado en una game jam, desarrollado en 48 horas.",
                 "description": "Un videojuego desarrollado en 48 horas para una game jam, donde obtuvo un premio."
             },
             "scrollCarousel": {
+                "summary": "Carrusel con desplazamiento e inercia para interfaces de Unity, publicado en la Asset Store.",
                 "description": "Un componente para crear carruseles con desplazamiento e inercia en interfaces de Unity. Está publicado en la Asset Store y tiene el código disponible en GitHub."
             },
             "superMarioPhaser": {
+                "summary": "Juego de plataformas para navegador con físicas y generación de niveles.",
                 "description": "Una recreación de Super Mario para navegador, hecha con Phaser y JavaScript. Incluye físicas de plataformas y generación de niveles."
             },
             "jokerAssistant": {
+                "summary": "Asistente de escritorio que ejecuta acciones mediante comandos de voz.",
                 "description": "Un asistente de escritorio que reconoce comandos de voz y ejecuta acciones mediante Microsoft Speech API. Desarrollado con C# y WinForms."
             }
         }

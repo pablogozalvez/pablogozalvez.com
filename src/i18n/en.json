@@ -86,6 +86,13 @@
         "download": "Download PDF (EN)",
         "showDetails": "Show responsibilities",
         "hideDetails": "Hide responsibilities",
+        "index": {
+            "title": "CV contents",
+            "experience": "Experience",
+            "skills": "Skills",
+            "education": "Education",
+            "projects": "Projects"
+        },
         "experience": {
             "title": "Work Experience",
             "accenture": {
@@ -108,6 +115,27 @@
                     "Provided software and hardware support to academic and administrative staff. Installed, configured, and maintained computer equipment and software."
                 ]
             }
+        },
+        "skills": {
+            "title": "Skills and Languages",
+            "entries": [
+                { "label": "Backend", "value": "Java, Spring Framework, Spring Boot, Java Servlets, Node.js, PHP (Laravel)" },
+                { "label": "APIs and integration", "value": "REST APIs, SOAP" },
+                { "label": "Databases", "value": "IBM Db2, PostgreSQL, Oracle, MongoDB, SQL" },
+                { "label": "Frontend", "value": "JavaScript, TypeScript, Angular, React, JSP, Ionic" },
+                { "label": "DevOps and cloud", "value": "Git, Docker, Jenkins, Linux, AWS, Microsoft Azure" },
+                { "label": "Team practices and tools", "value": "Agile, Scrum, code reviews, CI/CD, Jira, Confluence" },
+                { "label": "Languages", "value": "Spanish (native), Valencian (native), English (C1)" }
+            ]
+        },
+        "education": {
+            "title": "Education",
+            "entries": [
+                { "title": "Vocational Master's in Artificial Intelligence and Big Data", "dates": "Sep 2026 – Jun 2027 (Expected)" },
+                { "title": "Higher Technician in Web Application Development (DAW)", "dates": "Sep 2023 – Jun 2025" },
+                { "title": "Higher Technician in Multiplatform Application Development (DAM)", "dates": "Sep 2023 – Jun 2025" },
+                { "title": "Technician in Microcomputer Systems and Networks (SMR)", "dates": "Sep 2021 – Jun 2023" }
+            ]
         }
     },
     "projects": {
@@ -121,28 +149,36 @@
         "openPdf": "Open PDF document",
         "items": {
             "outreal": {
+                "summary": "Mobile app for finding things to do and meeting people nearby, with a map and proximity alerts.",
                 "description": "A mobile app for finding things to do and meeting people nearby. It includes a map, proximity alerts and a user trust system."
             },
             "hospitalXyz": {
                 "title": "Virtual hospital navigation tours",
+                "summary": "3D tour to help patients find radiodiagnosis ahead of their visit to Dr. Balmis Hospital.",
                 "description": "A 3D hospital tour that lets patients explore the route to radiodiagnosis before their visit. A collaborative project by Hospital Dr. Balmis, CIPFP Canastell and IES San Vicente."
             },
             "trickyMansion": {
+                "summary": "2D platformer with procedurally generated levels, released on Google Play and itch.io.",
                 "description": "A 2D platformer with randomly generated levels, enemies and traps. Developed with Unity and released on Google Play and itch.io."
             },
             "pseudoBlocks": {
+                "summary": "Block-based programming environment with a custom lexer and parser.",
                 "description": "A block-based programming environment made with C# and WinForms. It includes its own lexer and parser to interpret instructions."
             },
             "clumsyMimics": {
+                "summary": "An award-winning game built in 48 hours for a game jam.",
                 "description": "A game developed in 48 hours for a game jam, where it won an award."
             },
             "scrollCarousel": {
+                "summary": "Inertial scrolling carousel for Unity interfaces, published on the Asset Store.",
                 "description": "A component for creating carousels with scrolling and inertia in Unity interfaces. It is published on the Asset Store, with source code available on GitHub."
             },
             "superMarioPhaser": {
+                "summary": "Browser platformer with platforming physics and level generation.",
                 "description": "A browser-based recreation of Super Mario, made with Phaser and JavaScript. It includes platforming physics and level generation."
             },
             "jokerAssistant": {
+                "summary": "Desktop assistant that performs actions in response to voice commands.",
                 "description": "A desktop assistant that recognizes voice commands and performs actions using Microsoft Speech API. Developed with C# and WinForms."
             }
         }

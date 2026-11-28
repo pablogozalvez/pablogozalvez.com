@@ -1,0 +1,101 @@
+const catalogue = [
+    {
+        id: "outreal",
+        key: "outreal",
+        title: "OutReal",
+        image: "/img/outreal.webp",
+        pdf: "/media/pdf/OutReal-Memoria.pdf",
+        stack: ["Ionic", "Angular", "PostGIS"],
+        extraTags: ["Full Stack"],
+        featured: true,
+    },
+    {
+        id: "hospital-xyz",
+        key: "hospitalXyz",
+        image: "/img/hospitalxyz.webp",
+        link: "https://hospital.fernandoruizrico.com/",
+        article: "https://portal.edu.gva.es/cipfpcanastell/2025/04/15/el-cipfp-canastell-se-engalana-de-innovacion/",
+        stack: ["Three.js", "WebGL"],
+        topicKeys: ["virtualTours", "healthcare"],
+        featured: true,
+    },
+    {
+        id: "tricky-mansion",
+        key: "trickyMansion",
+        title: "Tricky Mansion",
+        image: "/img/tricky-mansion.webp",
+        link: "https://jayoru.itch.io/tricky-mansion",
+        article: "https://play.google.com/store/apps/details?id=com.ChapayPinturaJorgeRal.TrickyMansion",
+        articleType: "Google Play",
+        stack: ["Unity", "C#"],
+        topicKeys: ["gameDev", "proceduralGeneration"],
+        featured: true,
+    },
+    {
+        id: "clumsy-mimics",
+        key: "clumsyMimics",
+        title: "Clumsy Mimics",
+        image: "/img/clumsy-mimics.webp",
+        link: "https://github.com/pablogozalvez/ClumsyMimics",
+        stack: ["Unity", "C#"],
+        extraTags: ["Game Jam"],
+        topicKeys: ["rapidDevelopment"],
+        featured: true,
+    },
+    {
+        id: "pseudo-blocks",
+        key: "pseudoBlocks",
+        title: "PseudoBlocks",
+        image: "/img/pseudoblocks.webp",
+        link: "https://github.com/pablogozalvez/PseudoBlocks",
+        stack: ["C#", "WinForms"],
+        topicKeys: ["compilers", "uiTooling"],
+    },
+    {
+        id: "scroll-carousel",
+        key: "scrollCarousel",
+        title: "Scroll Carousel",
+        image: "/img/scroll-carousel.webp",
+        link: "https://assetstore.unity.com/packages/tools/gui/scroll-carousel-306533",
+        article: "https://github.com/pablogozalvez/ScrollCarousel",
+        sourceCode: true,
+        stack: ["Unity"],
+        topicKeys: ["openSource", "uiTooling"],
+    },
+    {
+        id: "super-mario-phaser",
+        key: "superMarioPhaser",
+        title: "Super Mario Phaser",
+        image: "/img/super-mario-phaser.webp",
+        link: "https://pablogozalvez.github.io/Super-Mario-Phaser/",
+        article: "https://github.com/pablogozalvez/Super-Mario-Phaser",
+        sourceCode: true,
+        stack: ["Phaser", "JavaScript"],
+        topicKeys: ["webGame", "proceduralGeneration"],
+    },
+    {
+        id: "joker-assistant",
+        key: "jokerAssistant",
+        title: "Joker Assistant",
+        image: "/img/joker-assistant.webp",
+        link: "https://github.com/pablogozalvez/Joker-Assistant",
+        stack: ["WinForms", "C#"],
+        topicKeys: ["ai", "speechRecognition"],
+    },
+];
+
+export function getPortfolioProjects(t) {
+    return catalogue.map(({ key, topicKeys = [], extraTags = [], sourceCode, ...project }) => {
+        const copy = "projects.items." + key;
+
+        return {
+            ...project,
+            href: project.pdf || project.link || project.article,
+            title: project.title ?? t(copy + ".title"),
+            description: t(copy + ".description"),
+            summary: t(copy + ".summary"),
+            articleType: sourceCode ? t("projects.sourceCode") : project.articleType,
+            tags: [...project.stack, ...extraTags, ...topicKeys.map((topic) => t("projectTags." + topic))],
+        };
+    });
+}

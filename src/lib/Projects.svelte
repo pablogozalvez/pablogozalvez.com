@@ -1,6 +1,7 @@
 <script>
     import { getI18n } from "./i18n";
     import PdfViewer from "./PdfViewer.svelte";
+    import { getPortfolioProjects } from "./portfolio-projects";
 
     const { t } = getI18n();
 
@@ -20,126 +21,18 @@
         showPdfModal = true;
     }
 
-    $: projects = [
-        {
-            title: "OutReal",
-            description: $t("projects.items.outreal.description"),
-            image: "/img/outreal.webp",
-            pdf: "/media/pdf/OutReal-Memoria.pdf",
-            tags: ["Ionic", "Angular", "PostGIS", "Full Stack"],
-            featured: true,
-        },
-        {
-            title: "PseudoBlocks",
-            description: $t("projects.items.pseudoBlocks.description"),
-            image: "/img/pseudoblocks.webp",
-            link: "https://github.com/pablogozalvez/PseudoBlocks",
-            tags: [
-                "C#",
-                "WinForms",
-                $t("projectTags.compilers"),
-                $t("projectTags.uiTooling"),
-            ],
-            featured: false,
-        },
-        {
-            title: "Scroll Carousel",
-            description: $t("projects.items.scrollCarousel.description"),
-            image: "/img/scroll-carousel.webp",
-            link: "https://assetstore.unity.com/packages/tools/gui/scroll-carousel-306533",
-            article: "https://github.com/pablogozalvez/ScrollCarousel",
-            articleType: $t("projects.sourceCode"),
-            tags: [
-                $t("projectTags.openSource"),
-                $t("projectTags.uiTooling"),
-                "Unity",
-            ],
-            featured: false,
-        },
-        {
-            title: $t("projects.items.hospitalXyz.title"),
-            description: $t("projects.items.hospitalXyz.description"),
-            image: "/img/hospitalxyz.webp",
-            link: "https://hospital.fernandoruizrico.com/",
-            article:
-                "https://portal.edu.gva.es/cipfpcanastell/2025/04/15/el-cipfp-canastell-se-engalana-de-innovacion/",
-            tags: [
-                "Three.js",
-                "WebGL",
-                $t("projectTags.virtualTours"),
-                $t("projectTags.healthcare"),
-            ],
-            featured: true,
-        },
-        {
-            title: "Tricky Mansion",
-            description: $t("projects.items.trickyMansion.description"),
-            image: "/img/tricky-mansion.webp",
-            link: "https://jayoru.itch.io/tricky-mansion",
-            article:
-                "https://play.google.com/store/apps/details?id=com.ChapayPinturaJorgeRal.TrickyMansion",
-            articleType: "Google Play",
-            tags: [
-                "Unity",
-                "C#",
-                $t("projectTags.gameDev"),
-                $t("projectTags.proceduralGeneration"),
-            ],
-            featured: true,
-        },
-        {
-            title: "Super Mario Phaser",
-            description: $t("projects.items.superMarioPhaser.description"),
-            image: "/img/super-mario-phaser.webp",
-            link: "https://pablogozalvez.github.io/Super-Mario-Phaser/",
-            article: "https://github.com/pablogozalvez/Super-Mario-Phaser",
-            articleType: $t("projects.sourceCode"),
-            tags: [
-                "Phaser",
-                "JavaScript",
-                $t("projectTags.webGame"),
-                $t("projectTags.proceduralGeneration"),
-            ],
-            featured: false,
-        },
-        {
-            title: "Joker Assistant",
-            description: $t("projects.items.jokerAssistant.description"),
-            image: "/img/joker-assistant.webp",
-            link: "https://github.com/pablogozalvez/Joker-Assistant",
-            tags: [
-                $t("projectTags.ai"),
-                $t("projectTags.speechRecognition"),
-                "WinForms",
-                "C#",
-            ],
-            featured: false,
-        },
-        {
-            title: "Clumsy Mimics",
-            description: $t("projects.items.clumsyMimics.description"),
-            image: "/img/clumsy-mimics.webp",
-            link: "https://github.com/pablogozalvez/ClumsyMimics",
-            tags: [
-                "Game Jam",
-                $t("projectTags.rapidDevelopment"),
-                "Unity",
-                "C#",
-            ],
-            featured: true,
-        },
-    ];
+    $: projects = getPortfolioProjects($t);
     $: featuredProjects = projects.filter((project) => project.featured);
     $: otherProjects = projects.filter((project) => !project.featured);
 </script>
 
 {#snippet projectGrid(items)}
     <div class="project-grid">
-        {#each items as project (project.image)}
+        {#each items as project (project.id)}
             <article class="project">
                 <a
                     class="project-link"
-                    href={project.pdf || project.link || project.article}
+                    href={project.href}
                     target={project.pdf ? undefined : "_blank"}
                     rel={project.pdf ? undefined : "noopener noreferrer"}
                     aria-label={$t(project.pdf ? "projects.openPdf" : "projects.openProject") + ": " + project.title}
