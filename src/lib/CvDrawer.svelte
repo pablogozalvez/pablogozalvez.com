@@ -7,6 +7,7 @@
     import { IconClose } from "./icons";
     import { modal } from "./modal";
     import { getPortfolioProjects } from "./portfolio-projects";
+    import { CV_PDF_FILENAME, CV_PDF_URL } from "./site";
 
     const { t } = getI18n();
     const jobs = [
@@ -69,13 +70,13 @@
         reveal.set(0, { duration: motionDuration / 2 });
     }
 
-    function openCv(event) {
+    export function openCv(opener) {
         clearHoverTimer();
         if (isActive) return;
 
-        if (event) {
+        if (opener) {
             hoverOpening = undefined;
-            event.currentTarget.focus({ preventScroll: true });
+            opener.focus({ preventScroll: true });
         }
         phase = "open";
         if (reveal.target !== 1) reveal.set(1, { duration: motionDuration });
@@ -152,7 +153,7 @@
             aria-controls={isActive ? "cv-drawer" : undefined}
             onpointermove={schedulePreview}
             onpointerdown={clearHoverTimer}
-            onclick={openCv}
+            onclick={(event) => openCv(event.currentTarget)}
         >{$t("cv.title")}</button>
     </div>
 </div>
@@ -203,7 +204,7 @@
                     <a href="https://github.com/pablogozalvez" target="_blank" rel="me noopener noreferrer">GitHub</a>
                     <span aria-hidden="true">/</span>
                     <a href="https://www.linkedin.com/in/pablogozalvez/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
-                    <a class="cv-download" href="/media/pdf/cv.pdf" download="pablo-gozalvez-cv.pdf">{$t("cv.download")}</a>
+                    <a class="cv-download" href={CV_PDF_URL} download={CV_PDF_FILENAME}>{$t("cv.download")}</a>
                 </div>
 
                 <nav class="cv-index" aria-label={$t("cv.index.title")}>

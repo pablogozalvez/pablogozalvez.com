@@ -1,99 +1,25 @@
 <script>
     import { getI18n } from "./i18n";
-    import PdfViewer from "./PdfViewer.svelte";
+    import { CV_PDF_FILENAME, CV_PDF_URL } from "./site";
+
+    export let onOpenCv;
 
     const { t } = getI18n();
-    let showPdfModal = false;
-
-    $: skills = [
-        {
-            category: $t("about.skills.backend"),
-            items: [
-                "Java",
-                "Spring Framework",
-                "Spring Boot",
-                "Node.js",
-                "PHP",
-                "Laravel",
-                "REST",
-                "SOAP",
-            ],
-        },
-        {
-            category: $t("about.skills.frontend"),
-            items: [
-                "JavaScript",
-                "TypeScript",
-                "Angular",
-                "React",
-                "Ionic",
-                "SvelteKit",
-                "HTML",
-                "CSS",
-                "JSP",
-            ],
-        },
-        {
-            category: $t("about.skills.dataTools"),
-            items: [
-                "IBM Db2",
-                "PostgreSQL",
-                "Oracle",
-                "MongoDB",
-                "Git",
-                "Docker",
-                "Jenkins",
-                "Linux",
-            ],
-        },
-        {
-            category: $t("about.skills.gamedev"),
-            items: ["C#", "Unity", "Three.js", "WebGL", "Phaser"],
-        },
-    ];
 </script>
-
-<PdfViewer
-    bind:showPdfModal
-    pdfUrl="/media/pdf/cv.pdf"
-    title={$t("about.resume.title")}
-    downloadName="cv.pdf"
-/>
 
 <section id="about" class="portfolio-about" aria-labelledby="about-title">
     <div class="page-width">
         <h2 id="about-title">{$t("about.title")}</h2>
 
-        <div class="about-layout">
-            <div>
-                <div class="about-copy">
-                    <p>{$t("about.p1")}</p>
-                    <p>{$t("about.p2")}</p>
-                    <p>{$t("about.trackRecord")}</p>
-                </div>
+        <div class="about-copy">
+            <p>{$t("about.p1")}</p>
+            <p>{$t("about.p2")}</p>
+            <p>{$t("about.trackRecord")}</p>
+        </div>
 
-                <div class="about-resume">
-                    <a
-                        class="resume-link"
-                        href="/media/pdf/cv.pdf"
-                        aria-describedby="about-resume-description"
-                        on:click|preventDefault={() => (showPdfModal = true)}
-                    >{$t("about.resume.title")}</a>
-                    <p id="about-resume-description">{$t("about.resume.subtitle")}</p>
-                </div>
-            </div>
-
-            <div class="about-skills">
-                <h3>{$t("about.technologies")}</h3>
-                <dl>
-                    {#each skills as skill (skill.category)}
-                        <div class="skill-group">
-                            <dt>{skill.category}</dt>
-                            <dd>{skill.items.join(", ")}</dd>
-                        </div>
-                    {/each}
-                </dl>
-            </div>
+        <div class="about-actions">
+            <button type="button" aria-haspopup="dialog" on:click={onOpenCv}>{$t("cv.title")}</button>
+            <a href={CV_PDF_URL} download={CV_PDF_FILENAME}>{$t("cv.download")}</a>
         </div>
     </div>
 </section>
@@ -114,14 +40,8 @@
         line-height: 1.2;
     }
 
-    .about-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-        gap: clamp(1.5rem, 6vw, 4.5rem);
-    }
-
-    .about-copy,
-    dd {
+    .about-copy {
+        max-width: 70ch;
         line-height: 1.5;
     }
 
@@ -129,11 +49,15 @@
         margin-top: 0.75rem;
     }
 
-    .about-resume {
+    .about-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.625rem;
         margin-top: 1.25rem;
     }
 
-    .resume-link {
+    .about-actions button,
+    .about-actions a {
         display: inline-flex;
         align-items: center;
         min-height: 2.75rem;
@@ -143,41 +67,13 @@
         font-weight: 700;
     }
 
-    .resume-link:hover {
+    .about-actions button,
+    .about-actions a:hover {
         background: var(--color-heading);
         color: var(--color-paper);
     }
 
-    .about-resume p {
-        margin-top: 0.375rem;
-        color: var(--color-heading);
-        font-size: 0.9375rem;
-    }
-
-    .about-skills h3 {
-        margin-bottom: 0.5rem;
-        color: var(--color-heading);
-        font-size: 1.125rem;
-        font-weight: 700;
-    }
-
-    .skill-group {
-        padding-block: 0.625rem;
-        border-top: 1px solid var(--color-rule);
-    }
-
-    dt {
-        color: var(--color-heading);
-        font-weight: 700;
-    }
-
-    dd {
-        margin-top: 0.125rem;
-    }
-
-    @media (max-width: 767px) {
-        .about-layout {
-            grid-template-columns: minmax(0, 1fr);
-        }
+    .about-actions button:hover {
+        background: var(--color-ink);
     }
 </style>

@@ -10,14 +10,16 @@
 
     export const hydrate = false;
     export const router = false;
+
+    let cvDrawer;
 </script>
 
 <main id="main-content" tabindex="-1">
     <Hero />
     <Projects />
-    <About />
+    <About onOpenCv={(event) => cvDrawer.openCv(event.currentTarget)} />
     <Contact turnstileSiteKey={data.turnstileSiteKey} />
 </main>
 
 <Footer />
-<CvDrawer />
+<CvDrawer bind:this={cvDrawer} />
