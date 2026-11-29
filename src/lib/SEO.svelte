@@ -10,9 +10,7 @@
     $: canonicalUrl = isSpanish ? `${SITE_URL}/es` : `${SITE_URL}/`;
     $: ogLocale = isSpanish ? "es_ES" : "en_US";
     $: alternateLocale = isSpanish ? "en_US" : "es_ES";
-    $: imageAlt = isSpanish
-        ? "Portfolio de Pablo Gozalvez, desarrollador de software y videojuegos"
-        : "Pablo Gozalvez software and game developer portfolio";
+    $: imageAlt = $t("seo.imageAlt");
 
     $: personSchema = {
         "@context": "https://schema.org",

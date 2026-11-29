@@ -46,7 +46,8 @@
         "contact": "Contacto"
     },
     "seo": {
-        "description": "Ingeniero de software en Alicante. Trabajo en Accenture con Java, Spring y APIs REST y SOAP. Consulta mi CV, experiencia y proyectos."
+        "description": "Ingeniero de software en Alicante. Trabajo en Accenture con Java, Spring y APIs REST y SOAP. Consulta mi CV, experiencia y proyectos.",
+        "imageAlt": "Portfolio de Pablo Gozalvez, desarrollador de software y videojuegos"
     },
     "hero": {
         "title": "Pablo Gozálvez",
