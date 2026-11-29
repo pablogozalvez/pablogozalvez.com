@@ -49,19 +49,7 @@
         "title": "Pablo Gozálvez",
         "role": "Software Engineer / Java Backend",
         "location": "Alicante, Spain",
-        "subtitle": "I work with Java and Spring on enterprise applications. This portfolio brings together applications, tools and games I've worked on.",
-        "code": {
-            "hello": "Hello! I am ",
-            "stack": "Stack: ",
-            "mood": "Mood: ",
-            "goal": "Goal: ",
-            "class": "Me",
-            "method": "introduce",
-            "varName": "name",
-            "varStack": "stack",
-            "varMood": "mood",
-            "varGoal": "goal"
-        }
+        "subtitle": "I work with Java and Spring on enterprise applications. This portfolio brings together applications, tools and games I've worked on."
     },
     "about": {
         "title": "About me",
@@ -177,7 +165,6 @@
         "copyFailed": "Copy failed. Select the address or use the email link.",
         "title": "Contact",
         "subtitle": "Want to talk about a project or a job opportunity? Send me a message and let's discuss it.",
-        "emailCommand": "Email Command",
         "copied": "Copied to clipboard!",
         "emails": {
             "brand": "Pablo Gozálvez",

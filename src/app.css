@@ -98,15 +98,6 @@ html {
     }
 }
 
-@supports not (backdrop-filter: blur(1px)) {
-    .backdrop-blur-md,
-    .backdrop-blur-sm,
-    .backdrop-blur {
-        backdrop-filter: none !important;
-        background-color: rgba(0, 0, 0, 0.9) !important;
-    }
-}
-
 ::selection {
     background-color: rgba(59, 130, 246, 0.3);
     color: white;
@@ -140,13 +131,4 @@ body {
 
 :where(button:disabled, select:disabled, input:disabled, [aria-disabled="true"]) {
     cursor: not-allowed;
-}
-
-.static-layer {
-    contain: layout style paint;
-}
-
-.gpu-accelerated {
-    transform: translateZ(0);
-    backface-visibility: hidden;
 }

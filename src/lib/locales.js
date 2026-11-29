@@ -6,7 +6,7 @@ export function getLocaleFromPath(pathname) {
     return PREFIXED_LOCALES.includes(firstSegment) ? firstSegment : "en";
 }
 
-export function stripLocalePrefix(pathname) {
+function stripLocalePrefix(pathname) {
     const segments = pathname.split("/").filter(Boolean);
     if (PREFIXED_LOCALES.includes(segments[0])) segments.shift();
     return segments.length ? `/${segments.join("/")}` : "/";

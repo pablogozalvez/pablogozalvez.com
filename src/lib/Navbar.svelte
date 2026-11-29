@@ -4,8 +4,9 @@
     import { modal } from "./modal";
     import { IconClose } from "./icons";
 
-    export let activeSection = "home";
     export let currentPath;
+
+    let activeSection = "home";
 
     const { t, locale } = getI18n();
     const languages = [

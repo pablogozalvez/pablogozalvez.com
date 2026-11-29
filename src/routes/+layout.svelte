@@ -8,9 +8,6 @@
     import { IconArrowUp } from "../lib/icons";
     import "../app.css";
 
-    export const hydrate = false;
-    export const router = false;
-
     let { children } = $props();
     let scrollY = $state(0);
     let innerHeight = $state(0);

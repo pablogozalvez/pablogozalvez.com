@@ -4,12 +4,12 @@ import en from "../i18n/en.json";
 import es from "../i18n/es.json";
 import { getLocaleFromPath } from "./locales";
 
-export { AVAILABLE_LOCALES, getLocaleFromPath, localizePath } from "./locales";
+export { getLocaleFromPath, localizePath } from "./locales";
 
 const I18N_CONTEXT = Symbol("i18n");
 const initialTranslations = { en, es };
 
-export function createI18n(initialLocale = "en") {
+function createI18n(initialLocale = "en") {
     const locale = writable(initialLocale);
     const translations = writable(initialTranslations);
     const t = derived([locale, translations], ([$locale, $translations]) => (key) => {
