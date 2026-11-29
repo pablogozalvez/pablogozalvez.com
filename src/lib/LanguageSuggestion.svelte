@@ -108,63 +108,28 @@
         class:is-closing={closing}
     >
         <div class="sheet-content">
-            <div class="sheet-handle" aria-hidden="true"></div>
-            <div class="flex items-start justify-between gap-3">
-                <div class="flex min-w-0 items-center gap-3 pt-2">
-                    <span
-                        class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-blue-400/25 bg-blue-500/10 text-blue-200"
-                        aria-hidden="true"
-                    >
-                        <svg
-                            viewBox="0 0 24 24"
-                            class="h-6 w-6"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            ><circle cx="12" cy="12" r="9" /><ellipse
-                                cx="12"
-                                cy="12"
-                                rx="4"
-                                ry="9"
-                            /><path d="M3 12h18M5 6.5h14M5 17.5h14" /></svg
-                        >
-                    </span>
-                    <h2
-                        id="language-suggestion-title"
-                        data-modal-title
-                        tabindex="-1"
-                        class="text-xl font-extrabold sm:text-2xl"
-                    >
-                        {copy.title}
-                    </h2>
-                </div>
+            <div class="sheet-header">
+                <h2 id="language-suggestion-title" data-modal-title tabindex="-1">
+                    {copy.title}
+                </h2>
                 <button
                     type="button"
                     on:click={() => dismiss()}
                     aria-label={copy.close}
-                    class="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
+                    class="sheet-close"
                 >
                     <IconClose class="w-5 h-5" />
                 </button>
             </div>
-            <p
-                id="language-suggestion-description"
-                class="mt-4 text-sm leading-relaxed text-gray-300 sm:text-base"
-            >
+            <p id="language-suggestion-description" class="sheet-description">
                 {copy.description}
             </p>
-            <div class="mt-5 flex flex-wrap justify-end gap-3">
-                <button
-                    type="button"
-                    on:click={() => dismiss()}
-                    class="min-h-11 rounded-xl border border-white/20 px-5 py-2 font-bold hover:bg-white/10"
-                    >{copy.cancel}</button
-                >
+            <div class="sheet-actions">
+                <button type="button" on:click={() => dismiss()}>{copy.cancel}</button>
                 <a
                     href={localizePath(currentPath, suggestedLocale)}
                     hreflang={suggestedLocale}
                     on:click={handleAccept}
-                    class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-blue-400/30 bg-blue-600 px-5 py-2 font-bold hover:bg-blue-500"
                 >
                     <img
                         src={suggestedLocale === "en"
@@ -193,30 +158,93 @@
         overflow-y: auto;
         overflow-wrap: anywhere;
         padding: 0;
-        color: white;
-        background: linear-gradient(to right, rgba(49, 46, 129, 0.2), rgba(30, 58, 138, 0.2)), #08080a;
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--color-ink);
+        background: var(--color-paper);
+        border: 1px solid var(--color-rule);
         border-bottom: 0;
-        border-radius: 1.5rem 1.5rem 0 0;
     }
+
     .language-suggestion::backdrop {
-        background: rgb(3 7 18 / 0.3);
+        background: #1f29373b;
     }
+
     .sheet-content {
-        padding: 0.75rem 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+        padding: 1rem clamp(1rem, 4vw, 1.5rem) max(1.25rem, env(safe-area-inset-bottom));
     }
-    .sheet-handle {
-        width: 3rem;
-        height: 0.375rem;
-        margin: 0 auto 0.5rem;
-        border-radius: 9999px;
-        background: rgb(255 255 255 / 0.2);
+
+    .sheet-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-bottom: 0.625rem;
+        border-bottom: 1px solid var(--color-rule);
+        color: var(--color-heading);
     }
+
+    .sheet-header h2 {
+        font-size: 1.375rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
     #language-suggestion-title:focus {
         outline: none !important;
     }
+
+    .sheet-description {
+        margin-top: 0.875rem;
+        line-height: 1.5;
+    }
+
+    .sheet-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.625rem;
+        margin-top: 1.125rem;
+    }
+
+    .sheet-close,
+    .sheet-actions button,
+    .sheet-actions a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
+        border: 1px solid var(--color-rule);
+        color: var(--color-heading);
+    }
+
+    .sheet-close {
+        width: 2.75rem;
+        flex-shrink: 0;
+    }
+
+    .sheet-actions button,
+    .sheet-actions a {
+        gap: 0.5rem;
+        padding-inline: 0.875rem;
+        border-color: var(--color-heading);
+        font-weight: 700;
+    }
+
+    .sheet-close:hover,
+    .sheet-actions button:hover,
+    .sheet-actions a {
+        border-color: var(--color-heading);
+        background: var(--color-heading);
+        color: var(--color-paper);
+    }
+
+    .sheet-actions a:hover {
+        background: var(--color-ink);
+    }
+
+    .language-suggestion :is(button, a):focus-visible {
+        outline-color: var(--color-heading) !important;
+    }
+
     @media (prefers-reduced-motion: no-preference) {
         .language-suggestion[open] {
             animation: sheet-enter 220ms ease-out;
