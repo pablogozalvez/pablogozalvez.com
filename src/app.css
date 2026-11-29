@@ -132,3 +132,8 @@ body {
 :where(button:disabled, select:disabled, input:disabled, [aria-disabled="true"]) {
     cursor: not-allowed;
 }
+
+:where(button, summary, [role="button"]) {
+    -webkit-user-select: none;
+    user-select: none;
+}
