@@ -35,7 +35,7 @@
                     href={project.href}
                     target={project.pdf ? undefined : "_blank"}
                     rel={project.pdf ? undefined : "noopener noreferrer"}
-                    aria-label={$t(project.pdf ? "projects.openPdf" : "projects.openProject") + ": " + project.title}
+                    aria-label={project.title + ": " + (project.linkLabel || $t(project.pdf ? "projects.openPdf" : "projects.openProject"))}
                     on:click={(event) => {
                         if (project.pdf) openPdf(event, project.pdf, project.title);
                     }}
@@ -49,7 +49,12 @@
                         width="600"
                         height="286"
                     />
-                    <h3>{project.title}</h3>
+                    <div class="project-link-heading">
+                        <h3>{project.title}</h3>
+                        {#if project.linkLabel}
+                            <span class="project-evidence">{project.linkLabel}</span>
+                        {/if}
+                    </div>
                 </a>
 
                 <p class="project-tags">{project.tags.join(" · ")}</p>
@@ -159,11 +164,25 @@
         object-position: center 54%;
     }
 
-    .project h3 {
+    .project-link-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 0.75rem;
         margin-top: 0.75rem;
+    }
+
+    .project h3 {
         font-size: 1.3125rem;
         font-weight: 700;
         line-height: 1.2;
+    }
+
+    .project-evidence {
+        color: var(--color-heading);
+        font-size: 0.9375rem;
+        text-decoration: underline;
+        text-underline-offset: 0.22em;
     }
 
     .project-tags {

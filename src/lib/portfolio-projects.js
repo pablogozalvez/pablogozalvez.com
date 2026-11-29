@@ -5,8 +5,20 @@ const catalogue = [
         title: "OutReal",
         image: "/img/outreal.webp",
         pdf: "/media/pdf/OutReal-Memoria.pdf",
-        stack: ["Ionic", "Angular", "PostGIS"],
+        stack: ["Ionic", "Angular", "Node.js", "PostgreSQL", "PostGIS"],
         extraTags: ["Full Stack"],
+        linkLabelKey: "projects.viewReport",
+        featured: true,
+    },
+    {
+        id: "pseudo-blocks",
+        key: "pseudoBlocks",
+        title: "PseudoBlocks",
+        image: "/img/pseudoblocks.webp",
+        link: "https://github.com/pablogozalvez/PseudoBlocks",
+        stack: ["C#", "WinForms"],
+        topicKeys: ["compilers", "uiTooling"],
+        linkLabelKey: "projects.sourceCode",
         featured: true,
     },
     {
@@ -40,16 +52,6 @@ const catalogue = [
         stack: ["Unity", "C#"],
         extraTags: ["Game Jam"],
         topicKeys: ["rapidDevelopment"],
-        featured: true,
-    },
-    {
-        id: "pseudo-blocks",
-        key: "pseudoBlocks",
-        title: "PseudoBlocks",
-        image: "/img/pseudoblocks.webp",
-        link: "https://github.com/pablogozalvez/PseudoBlocks",
-        stack: ["C#", "WinForms"],
-        topicKeys: ["compilers", "uiTooling"],
     },
     {
         id: "scroll-carousel",
@@ -85,12 +87,13 @@ const catalogue = [
 ];
 
 export function getPortfolioProjects(t) {
-    return catalogue.map(({ key, topicKeys = [], extraTags = [], sourceCode, ...project }) => {
+    return catalogue.map(({ key, topicKeys = [], extraTags = [], sourceCode, linkLabelKey, ...project }) => {
         const copy = "projects.items." + key;
 
         return {
             ...project,
             href: project.pdf || project.link || project.article,
+            linkLabel: linkLabelKey && t(linkLabelKey),
             title: project.title ?? t(copy + ".title"),
             description: t(copy + ".description"),
             summary: t(copy + ".summary"),

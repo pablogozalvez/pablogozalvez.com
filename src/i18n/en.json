@@ -122,6 +122,7 @@
         }
     },
     "projects": {
+        "viewReport": "Read the report (PDF)",
         "sourceCode": "Source code",
         "title": "Selected projects",
         "viewArchive": "More projects on GitHub",
@@ -133,7 +134,7 @@
         "items": {
             "outreal": {
                 "summary": "Mobile app for finding things to do and meeting people nearby, with a map and proximity alerts.",
-                "description": "A mobile app for finding things to do and meeting people nearby. It includes a map, proximity alerts and a user trust system."
+                "description": "I built a mobile app for finding nearby activities. I integrated Capacitor to track location in the background and used PostGIS to filter by distance in PostgreSQL."
             },
             "hospitalXyz": {
                 "title": "Virtual hospital navigation tours",
@@ -146,7 +147,7 @@
             },
             "pseudoBlocks": {
                 "summary": "Block-based programming environment with a custom lexer and parser.",
-                "description": "A block-based programming environment made with C# and WinForms. It includes its own lexer and parser to interpret instructions."
+                "description": "I built a visual pseudocode editor in C# and WinForms. I separated the editor from the interpreter and wrote a lexer and parser so PseudoPlayer could run exported programs."
             },
             "clumsyMimics": {
                 "summary": "An award-winning game built in 48 hours for a game jam.",

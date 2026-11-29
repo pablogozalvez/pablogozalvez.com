@@ -122,6 +122,7 @@
         }
     },
     "projects": {
+        "viewReport": "Ver memoria (PDF)",
         "sourceCode": "Código fuente",
         "title": "Proyectos seleccionados",
         "viewArchive": "Más proyectos en GitHub",
@@ -133,7 +134,7 @@
         "items": {
             "outreal": {
                 "summary": "Aplicación móvil para encontrar planes y conocer gente cerca, con mapa y avisos de proximidad.",
-                "description": "Una aplicación móvil para encontrar planes y conocer gente cerca. Incluye un mapa, avisos de proximidad y un sistema de confianza entre usuarios."
+                "description": "Desarrollé una app móvil para encontrar planes cerca. Integré Capacitor para obtener la ubicación en segundo plano y usé PostGIS para filtrar por distancia desde PostgreSQL."
             },
             "hospitalXyz": {
                 "title": "Recorridos virtuales de guiado intrahospitalario",
@@ -146,7 +147,7 @@
             },
             "pseudoBlocks": {
                 "summary": "Entorno de programación por bloques con lexer y parser propios.",
-                "description": "Un entorno de programación por bloques hecho con C# y WinForms. Incluye un lexer y un parser propios para interpretar las instrucciones."
+                "description": "Creé un editor visual de pseudocódigo en C# y WinForms. Separé el editor del intérprete e implementé un lexer y un parser propios para que PseudoPlayer pudiera ejecutar los programas exportados."
             },
             "clumsyMimics": {
                 "summary": "Videojuego premiado en una game jam, desarrollado en 48 horas.",
