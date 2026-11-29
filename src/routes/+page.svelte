@@ -16,7 +16,7 @@
 </script>
 
 <main id="main-content" tabindex="-1">
-    <Hero onOpenCv={openCv} />
+    <Hero />
     <Projects />
     <About onOpenCv={openCv} />
     <Contact turnstileSiteKey={data.turnstileSiteKey} />

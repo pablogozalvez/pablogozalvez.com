@@ -43,9 +43,11 @@
         "home": "Inicio",
         "about": "Sobre mí",
         "projects": "Proyectos",
-        "contact": "Contacto"
+        "contact": "Contacto",
+        "cv": "CV"
     },
     "seo": {
+        "cvDescription": "CV de Pablo Gozálvez. Experiencia en backend Java en Accenture, tecnologías, formación y proyectos.",
         "description": "Ingeniero de software en Alicante. Trabajo en Accenture con Java, Spring y APIs REST y SOAP. Consulta mi CV, experiencia y proyectos.",
         "imageAlt": "Portfolio de Pablo Gozalvez, desarrollador de software y videojuegos"
     },

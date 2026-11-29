@@ -9,6 +9,9 @@ ${AVAILABLE_LOCALES.map(
     (locale) => `  <url>
     <loc>${SITE_URL}${localizePath("/", locale)}</loc>
     <lastmod>${lastmod}</lastmod>
+  </url>
+  <url>
+    <loc>${SITE_URL}${localizePath("/cv", locale)}</loc>
   </url>`,
 ).join("\n")}
 </urlset>`;

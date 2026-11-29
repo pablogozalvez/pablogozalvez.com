@@ -6,26 +6,13 @@
     import { getI18n } from "./i18n";
     import { IconClose } from "./icons";
     import { modal } from "./modal";
-    import { getPortfolioProjects } from "./portfolio-projects";
-    import { CV_PDF_FILENAME, CV_PDF_URL } from "./site";
+    import CvContent from "./CvContent.svelte";
 
     const { t } = getI18n();
-    const jobs = [
-        { id: "accenture", company: "Accenture", expanded: true },
-        { id: "university", company: "Universidad de Alicante", expanded: false },
-    ];
-    const sections = [
-        { id: "cv-experience-title", label: "cv.index.experience" },
-        { id: "cv-skills-title", label: "cv.index.skills" },
-        { id: "cv-education-title", label: "cv.index.education" },
-        { id: "cv-projects-title", label: "cv.index.projects" },
-    ];
-
     const reducedMotion = new MediaQuery("(prefers-reduced-motion: reduce)", true);
     const hover = new MediaQuery("(any-hover: hover)", false);
     const motionDuration = $derived(reducedMotion.current ? 0 : 320);
     const canPreview = $derived(hover.current && !reducedMotion.current);
-    const projects = $derived(getPortfolioProjects($t));
     const reveal = new Tween(0, { easing: cubicInOut });
     const shade = new Tween(0, { easing: cubicInOut });
     let phase = $state("closed");
@@ -189,87 +176,7 @@
                 </button>
             </header>
 
-            <div class="cv-body">
-                <div class="cv-identity">
-                    <div>
-                        <h3>{$t("hero.title")}</h3>
-                        <p class="cv-role">{$t("hero.role")}</p>
-                    </div>
-                    <p>{$t("hero.location")}</p>
-                </div>
-
-                <div class="cv-links">
-                    <a href="mailto:pablogozalvezr@gmail.com">{$t("contact.form.email")}</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="https://github.com/pablogozalvez" target="_blank" rel="me noopener noreferrer">GitHub</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="https://www.linkedin.com/in/pablogozalvez/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
-                    <a class="button cv-download" href={CV_PDF_URL} download={CV_PDF_FILENAME}>{$t("cv.download")}</a>
-                </div>
-
-                <nav class="cv-index" aria-label={$t("cv.index.title")}>
-                    {#each sections as section (section.id)}
-                        <a href={"#" + section.id} onclick={goToSection}>{$t(section.label)}</a>
-                    {/each}
-                </nav>
-
-                <section class="cv-section" aria-labelledby="cv-experience-title">
-                    <h3 id="cv-experience-title" tabindex="-1">{$t("cv.experience.title")}</h3>
-                    {#each jobs as job (job.id)}
-                        {@const key = "cv.experience." + job.id}
-                        <article class="cv-job">
-                            <h4>{job.company} <span aria-hidden="true">|</span> {$t(key + ".role")}</h4>
-                            <p class="cv-job-meta">{$t(key + ".dates")} | {$t(key + ".location")}</p>
-                            <details open={job.expanded}>
-                                <summary class="button button-disclosure">
-                                    <span class="when-closed">{$t("cv.showDetails")}</span>
-                                    <span class="when-open">{$t("cv.hideDetails")}</span>
-                                </summary>
-                                <ul>
-                                    {#each $t(key + ".details") as detail}
-                                        <li>{detail}</li>
-                                    {/each}
-                                </ul>
-                            </details>
-                        </article>
-                    {/each}
-                </section>
-
-                <section class="cv-section" aria-labelledby="cv-skills-title">
-                    <h3 id="cv-skills-title" tabindex="-1">{$t("cv.skills.title")}</h3>
-                    <ul class="cv-list">
-                        {#each $t("cv.skills.entries") as entry (entry.label)}
-                            <li><strong>{entry.label}:</strong> {entry.value}</li>
-                        {/each}
-                    </ul>
-                </section>
-
-                <section class="cv-section" aria-labelledby="cv-education-title">
-                    <h3 id="cv-education-title" tabindex="-1">{$t("cv.education.title")}</h3>
-                    <p><strong>IES San Vicente</strong></p>
-                    <ul class="cv-list cv-entries">
-                        {#each $t("cv.education.entries") as entry (entry.title)}
-                            <li>
-                                {entry.title}
-                                <span class="cv-education-dates">{entry.dates}</span>
-                            </li>
-                        {/each}
-                    </ul>
-                </section>
-
-                <section class="cv-section" aria-labelledby="cv-projects-title">
-                    <h3 id="cv-projects-title" tabindex="-1">{$t("cv.index.projects")}</h3>
-                    <ul class="cv-list cv-entries">
-                        {#each projects as project (project.id)}
-                            <li>
-                                <a class="cv-project" href={project.href} target="_blank" rel="noopener noreferrer">{project.title}</a>
-                                <span class="cv-project-separator" aria-hidden="true">|</span>{project.stack.join(" · ")}
-                                <p>{project.summary}</p>
-                            </li>
-                        {/each}
-                    </ul>
-                </section>
-            </div>
+            <CvContent onNavigate={goToSection} />
         </div>
     </dialog>
 {/if}
@@ -387,125 +294,6 @@
         outline: none !important;
     }
 
-    .cv-body {
-        padding: 2rem var(--cv-gutter) 3.25rem;
-    }
-
-    .cv-identity {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 1rem;
-    }
-
-    .cv-identity h3 {
-        font-size: clamp(1.875rem, 4.7vw, 2.4375rem);
-        font-weight: 700;
-        line-height: 1.1;
-    }
-
-    .cv-role {
-        margin-top: 0.375rem;
-        font-size: clamp(1.125rem, 2.6vw, 1.375rem);
-    }
-
-    .cv-links {
-        display: flex;
-        align-items: baseline;
-        flex-wrap: wrap;
-        gap: 0.25rem 0.625rem;
-        margin-top: 0.5625rem;
-    }
-
-    .cv-links a:not(.cv-download),
-    .cv-index a,
-    .cv-project {
-        text-decoration: underline;
-        text-underline-offset: 0.22em;
-    }
-
-    .cv-download {
-        margin-inline-start: auto;
-    }
-
-    .cv-index {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.25rem 1rem;
-        margin-top: 1.25rem;
-        padding-block: 0.5rem;
-        border-block: 1px solid var(--color-rule);
-        color: var(--color-heading);
-        font-size: 0.9375rem;
-    }
-
-    .cv-section {
-        margin-top: 1.75rem;
-    }
-
-    .cv-section h3 {
-        padding-bottom: 0.25rem;
-        margin-bottom: 0.5625rem;
-        border-bottom: 1px solid var(--color-rule);
-        color: var(--color-heading);
-        font-size: 1.3125rem;
-        font-weight: 700;
-        scroll-margin-top: 4.25rem;
-    }
-
-    .cv-job + .cv-job {
-        margin-top: 0.875rem;
-    }
-
-    .cv-job h4 {
-        font-weight: 700;
-    }
-
-    .cv-job-meta {
-        margin-top: 0.1875rem;
-        color: var(--color-heading);
-        font-size: 0.9375rem;
-    }
-
-    .cv-job details {
-        margin-top: 0.3125rem;
-    }
-
-    .cv-job ul,
-    .cv-list {
-        margin-top: 0.375rem;
-        padding-inline-start: 1.375rem;
-        list-style: square;
-    }
-
-    .cv-job li + li,
-    .cv-list li + li {
-        margin-top: 0.1875rem;
-    }
-
-    .cv-entries li + li {
-        margin-top: 0.5rem;
-    }
-
-    .cv-project {
-        font-weight: 700;
-    }
-
-    .cv-project-separator {
-        margin-inline: 0.375em;
-    }
-
-    .cv-education-dates {
-        display: block;
-        color: var(--color-heading);
-        font-size: 0.9375rem;
-    }
-
-    details[open] .when-closed,
-    details:not([open]) .when-open {
-        display: none;
-    }
-
     @media (prefers-reduced-motion: no-preference) {
         .cv-tab {
             transition: transform 120ms ease-in-out, opacity 180ms ease-in-out;
@@ -532,22 +320,6 @@
             min-height: calc(var(--cv-tab-height) + env(safe-area-inset-bottom));
             padding-bottom: calc(0.4375rem + env(safe-area-inset-bottom));
             border-end-start-radius: 0;
-        }
-
-        .cv-body {
-            padding-top: 1.625rem;
-        }
-
-        .cv-identity {
-            display: block;
-        }
-
-        .cv-identity > p {
-            margin-top: 0.25rem;
-        }
-
-        .cv-download {
-            margin-inline-start: 0;
         }
     }
 </style>

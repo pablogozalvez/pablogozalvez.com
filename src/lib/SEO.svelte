@@ -1,13 +1,18 @@
 <script>
     import { getI18n } from "./i18n";
+    import { localizePath } from "./locales";
     import { SITE_URL } from "./site";
+
+    export let isCvPage = false;
 
     const { locale, t } = getI18n();
     const socialImage = `${SITE_URL}/img/meta/og-image.png`;
     $: isSpanish = $locale === "es";
-    $: title = $t("hero.title") + " | " + $t("hero.role");
-    $: description = $t("seo.description");
-    $: canonicalUrl = isSpanish ? `${SITE_URL}/es` : `${SITE_URL}/`;
+    $: profileTitle = $t("hero.title") + " | " + $t("hero.role");
+    $: title = isCvPage ? "CV | " + profileTitle : profileTitle;
+    $: description = $t(isCvPage ? "seo.cvDescription" : "seo.description");
+    $: path = isCvPage ? "/cv" : "/";
+    $: canonicalUrl = SITE_URL + localizePath(path, $locale);
     $: ogLocale = isSpanish ? "es_ES" : "en_US";
     $: alternateLocale = isSpanish ? "en_US" : "es_ES";
     $: imageAlt = $t("seo.imageAlt");
@@ -62,9 +67,9 @@
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en" href={`${SITE_URL}/`} />
-    <link rel="alternate" hreflang="es" href={`${SITE_URL}/es`} />
-    <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} />
+    <link rel="alternate" hreflang="en" href={SITE_URL + localizePath(path, "en")} />
+    <link rel="alternate" hreflang="es" href={SITE_URL + localizePath(path, "es")} />
+    <link rel="alternate" hreflang="x-default" href={SITE_URL + localizePath(path, "en")} />
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="Pablo Gozalvez" />
@@ -89,7 +94,7 @@
     <meta name="twitter:image:alt" content={imageAlt} />
 
     {@html `<script type="application/ld+json">${JSON.stringify(personSchema)}</script>`}
-    {#if !isSpanish}
+    {#if !isSpanish && !isCvPage}
         {@html `<script type="application/ld+json">${JSON.stringify(websiteSchema)}</script>`}
     {/if}
 </svelte:head>

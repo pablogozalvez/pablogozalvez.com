@@ -12,6 +12,7 @@
     let scrollY = $state(0);
     let innerHeight = $state(0);
     let showScrollTop = $derived(innerHeight > 0 && scrollY > innerHeight * 0.8);
+    let isCvPage = $derived(page.route.id === "/cv" || page.route.id === "/[lang=locale]/cv");
 
     const i18n = provideI18n(getLocaleFromPath(page.url.pathname));
     const { t, syncLocaleFromPath } = i18n;
@@ -37,11 +38,11 @@
     <script defer src={dev ? "https://va.vercel-scripts.com/v1/script.debug.js" : `${analyticsBasePath}/insights/script.js`}></script>
 </svelte:head>
 
-<SEO />
+<SEO {isCvPage} />
 
 <a class="skip-link" href="#main-content">{$t("common.skipToContent")}</a>
 
-<Navbar {currentPath} />
+<Navbar {currentPath} {isCvPage} />
 
 {#if showScrollTop}
     <button

@@ -5,6 +5,7 @@
     import { IconClose } from "./icons";
 
     export let currentPath;
+    export let isCvPage = false;
 
     let activeSection = "home";
 
@@ -28,7 +29,9 @@
         { id: "contact", label: $t("nav.contact") },
     ];
 
-    $: if (typeof document !== "undefined" && innerWidth && innerHeight) {
+    $: homeLink = isCvPage ? localizePath("/", $locale) : "";
+    $: cvLink = localizePath("/cv", $locale);
+    $: if (!isCvPage && typeof document !== "undefined" && innerWidth && innerHeight) {
         activeSection = getActiveSection(sections, scrollY);
     }
 
@@ -54,16 +57,18 @@
 
 <header class="portfolio-header">
     <div class="page-width header-inner">
-        <a href="#home" class="wordmark">{$t("hero.title")}</a>
+        <a href={homeLink + "#home"} class="wordmark">{$t("hero.title")}</a>
 
         <nav class="section-links" aria-label={$t("nav.primary")}>
             {#each sections as section, index (section.id)}
                 {#if index}<span class="separator" aria-hidden="true">/</span>{/if}
                 <a
-                    href={"#" + section.id}
-                    aria-current={activeSection === section.id ? "location" : undefined}
+                    href={homeLink + "#" + section.id}
+                    aria-current={!isCvPage && activeSection === section.id ? "location" : undefined}
                 >{section.label}</a>
             {/each}
+            <span class="separator" aria-hidden="true">/</span>
+            <a href={cvLink} aria-current={isCvPage ? "page" : undefined}>{$t("nav.cv")}</a>
         </nav>
 
         <div class="header-controls">
@@ -117,11 +122,16 @@
                 <nav class="mobile-links" aria-label={$t("nav.primary")}>
                     {#each sections as section (section.id)}
                         <a
-                            href={"#" + section.id}
-                            aria-current={activeSection === section.id ? "location" : undefined}
+                            href={homeLink + "#" + section.id}
+                            aria-current={!isCvPage && activeSection === section.id ? "location" : undefined}
                             on:click={() => (isMenuOpen = false)}
                         >{section.label}</a>
                     {/each}
+                    <a
+                        href={cvLink}
+                        aria-current={isCvPage ? "page" : undefined}
+                        on:click={() => (isMenuOpen = false)}
+                    >{$t("nav.cv")}</a>
                 </nav>
             </div>
         </dialog>
