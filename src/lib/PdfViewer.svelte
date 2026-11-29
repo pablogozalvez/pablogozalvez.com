@@ -72,7 +72,7 @@
 {#if showPdfModal}
     <dialog
         use:modal
-        class="pdf-dialog text-white"
+        class="pdf-dialog"
         in:fade={{ duration: 200 }}
         out:fade={{ duration: 120 }}
         on:click={closeOnBackdrop}
@@ -80,17 +80,17 @@
         aria-labelledby="pdf-title"
     >
         <div
-            class="relative w-full max-w-6xl h-full bg-[#1a1a1a] rounded-2xl overflow-hidden flex flex-col border border-white/10"
+            class="flex h-full min-h-0 flex-col"
             in:scale={{ start: 0.95, duration: 200, easing: cubicOut }}
         >
-            <div class="flex flex-wrap items-center justify-between gap-2 px-3 md:px-6 py-3 bg-[#2a2a2a] border-b border-white/10">
-                <h2 id="pdf-title" data-modal-title tabindex="-1" class="text-white font-medium text-lg">{title}</h2>
+            <div class="pdf-header">
+                <h2 id="pdf-title" data-modal-title tabindex="-1">{title}</h2>
 
-                <div class="flex items-center gap-1.5">
+                <div class="pdf-toolbar">
                     <button
+                        type="button"
                         on:click={zoomOut}
                         disabled={zoomLevel <= ZOOM_MIN}
-                        class="p-1.5 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                         title={$t("pdf.zoomOut")}
                         aria-label={$t("pdf.zoomOut")}
                     >
@@ -98,8 +98,9 @@
                     </button>
 
                     <button
+                        type="button"
                         on:click={zoomReset}
-                        class="px-2 py-1 text-xs font-mono text-gray-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors min-w-[52px] text-center"
+                        class="pdf-zoom"
                         title={$t("pdf.resetZoom")}
                         aria-label={$t("pdf.resetZoom")}
                     >
@@ -107,29 +108,26 @@
                     </button>
 
                     <button
+                        type="button"
                         on:click={zoomIn}
                         disabled={zoomLevel >= ZOOM_MAX}
-                        class="p-1.5 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                         title={$t("pdf.zoomIn")}
                         aria-label={$t("pdf.zoomIn")}
                     >
                         <IconZoomIn class="w-4 h-4" />
                     </button>
 
-                    <div class="w-px h-5 bg-white/10 mx-1.5"></div>
-
                     <a
                         href={pdfUrl}
                         download={downloadName}
-                        class="p-1.5 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
                         title={$t("pdf.download")}
                         aria-label={$t("pdf.download")}
                     >
                         <IconDownload class="w-5 h-5" />
                     </a>
                     <button
+                        type="button"
                         on:click={() => (showPdfModal = false)}
-                        class="p-1.5 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
                         title={$t("pdf.close")}
                         aria-label={$t("pdf.close")}
                     >
@@ -137,17 +135,17 @@
                     </button>
                 </div>
             </div>
-            <a href={pdfUrl} target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-sm text-indigo-200 underline">{$t("pdf.openDirectly")}</a>
-            <div class="flex-1 min-h-0 bg-[#222] relative overflow-hidden" aria-busy={isLoading}>
+            <a href={pdfUrl} target="_blank" rel="noopener noreferrer" class="pdf-direct">{$t("pdf.openDirectly")}</a>
+            <div class="pdf-document" aria-busy={isLoading}>
                 {#if isLoading}
-                    <div class="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-[#222]">
-                        <IconSpinner class="w-10 h-10 text-indigo-500" />
-                        <span role="status" class="text-gray-300 font-mono text-sm tracking-widest">{$t("pdf.loading")}</span>
+                    <div class="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 bg-inherit">
+                        <IconSpinner class="w-10 h-10" />
+                        <span role="status">{$t("pdf.loading")}</span>
                     </div>
                 {/if}
 
                 {#if viewerUnavailable}
-                    <p role="status" class="absolute inset-x-4 top-4 z-30 bg-[#222] p-3 text-gray-200">{$t("pdf.unavailable")}</p>
+                    <p role="status" class="pdf-notice">{$t("pdf.unavailable")}</p>
                 {/if}
                 <div
                     class="w-full h-full relative z-20 transition-opacity duration-500"
@@ -171,25 +169,107 @@
 
 <style>
     .pdf-dialog {
+        --pdf-gutter: clamp(0.75rem, 4vw, 1.5rem);
         width: calc(100% - 2rem);
         max-width: 1152px;
         height: calc(100dvh - 2rem);
         max-height: calc(100dvh - 2rem);
         margin: auto;
         padding: 0;
-        border: 0;
-        border-radius: 1rem;
-        background: #1a1a1a;
+        border: 1px solid var(--color-rule);
+        background: var(--color-paper);
+        color: var(--color-ink);
         overflow: hidden;
     }
+
     .pdf-dialog::backdrop {
-        background: rgb(0 0 0 / 70%);
+        background: #1f29373b;
     }
-    .pdf-dialog :global(button), .pdf-dialog :global(a[download]) {
-        min-width: 44px;
-        min-height: 44px;
+
+    .pdf-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        padding: 0.625rem var(--pdf-gutter);
+        border-bottom: 1px solid var(--color-rule);
+        color: var(--color-heading);
+    }
+
+    .pdf-header h2 {
+        font-size: 1.375rem;
+        font-weight: 700;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .pdf-header h2:focus {
+        outline: none !important;
+    }
+
+    .pdf-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .pdf-toolbar button,
+    .pdf-toolbar a {
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        border: 1px solid var(--color-rule);
+        color: var(--color-heading);
+    }
+
+    .pdf-toolbar button:not(:disabled):hover,
+    .pdf-toolbar a:hover {
+        border-color: var(--color-heading);
+        background: var(--color-heading);
+        color: var(--color-paper);
+    }
+
+    .pdf-toolbar button:disabled {
+        opacity: 0.4;
+    }
+
+    .pdf-toolbar .pdf-zoom {
+        min-width: 3.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+    }
+
+    .pdf-direct {
+        align-self: flex-start;
+        margin: 0.5rem var(--pdf-gutter);
+        color: var(--color-heading);
+        font-size: 0.9375rem;
+        text-decoration: underline;
+        text-underline-offset: 0.22em;
+    }
+
+    .pdf-dialog :is(button, a):focus-visible {
+        outline-color: var(--color-heading) !important;
+    }
+
+    .pdf-document {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        border-top: 1px solid var(--color-rule);
+        background: #f8fafc;
+    }
+
+    .pdf-notice {
+        position: absolute;
+        z-index: 30;
+        inset: 1rem 1rem auto;
+        padding: 0.75rem;
+        border: 1px solid var(--color-rule);
+        background: var(--color-paper);
     }
 </style>
