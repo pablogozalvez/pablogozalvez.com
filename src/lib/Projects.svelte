@@ -184,7 +184,6 @@
 
     .project-archive {
         margin-top: 2rem;
-        border-top: 1px solid var(--color-rule);
     }
 
     .project-archive[open] .project-grid {
