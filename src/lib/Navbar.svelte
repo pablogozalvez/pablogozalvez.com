@@ -28,23 +28,25 @@
         { id: "contact", label: $t("nav.contact") },
     ];
 
-    let lastScrollCheck = 0;
-    $: if (typeof document !== "undefined" && innerHeight && scrollY >= 0) {
-        const now = Date.now();
-        if (now - lastScrollCheck > 100) {
-            lastScrollCheck = now;
-            const center = innerHeight / 3;
-            for (const section of sections) {
-                const el = document.getElementById(section.id);
-                if (el) {
-                    const rect = el.getBoundingClientRect();
-                    if (rect.top < center && rect.bottom > center) {
-                        activeSection = section.id;
-                        break;
-                    }
-                }
-            }
+    $: if (typeof document !== "undefined" && innerWidth && innerHeight) {
+        activeSection = getActiveSection(sections, scrollY);
+    }
+
+    function getActiveSection(sections, scrollY) {
+        const firstSection = sections[0].id;
+        if (scrollY <= 1) return firstSection;
+
+        const { scrollHeight, clientHeight } = document.scrollingElement;
+        if (scrollY >= scrollHeight - clientHeight - 1) return sections.at(-1).id;
+
+        let active = firstSection;
+        for (const { id } of sections) {
+            const section = document.getElementById(id);
+            if (!section) continue;
+            const anchorOffset = Number.parseFloat(getComputedStyle(section).scrollMarginTop);
+            if (section.getBoundingClientRect().top <= anchorOffset + 1) active = id;
         }
+        return active;
     }
 </script>
 
