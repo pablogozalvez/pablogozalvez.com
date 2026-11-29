@@ -109,7 +109,7 @@
         const { left, right, top, bottom } = tab.getBoundingClientRect();
         const { clientX, clientY } = event;
         const overTab = clientX >= left && clientX < right && clientY >= top && clientY < bottom;
-        if (overTab && Number(getComputedStyle(tab).opacity) > 0) return;
+        if (overTab) return;
 
         closeCv();
     }
@@ -144,7 +144,7 @@
     onpointerleave={cancelPreview}
     onpointercancel={cancelPreview}
 >
-    <div class="cv-tab" class:is-hidden={phase === "open"} bind:this={tab}>
+    <div class="cv-tab" class:is-retracted={phase === "open"} bind:this={tab}>
         <button
             type="button"
             class="cv-trigger"
@@ -301,8 +301,8 @@
         width: max-content;
     }
 
-    .cv-tab.is-hidden {
-        opacity: 0;
+    .cv-tab.is-retracted {
+        transform: translateX(100%);
     }
 
     .cv-trigger {
@@ -331,7 +331,7 @@
         max-height: none;
         margin: 0;
         padding: 0;
-        overflow: hidden;
+        overflow: clip;
         background: transparent;
     }
 
@@ -535,7 +535,7 @@
 
     @media (prefers-reduced-motion: no-preference) {
         .cv-tab {
-            transition: opacity 180ms ease-in-out;
+            transition: transform 120ms ease-in-out, opacity 180ms ease-in-out;
         }
 
         @starting-style {
