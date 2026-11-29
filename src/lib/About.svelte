@@ -18,8 +18,8 @@
         </div>
 
         <div class="about-actions">
-            <button type="button" aria-haspopup="dialog" on:click={onOpenCv}>{$t("cv.title")}</button>
-            <a href={CV_PDF_URL} download={CV_PDF_FILENAME}>{$t("cv.download")}</a>
+            <button type="button" class="button button-primary" aria-haspopup="dialog" on:click={onOpenCv}>{$t("cv.title")}</button>
+            <a class="button" href={CV_PDF_URL} download={CV_PDF_FILENAME}>{$t("cv.download")}</a>
         </div>
     </div>
 </section>
@@ -54,26 +54,5 @@
         flex-wrap: wrap;
         gap: 0.625rem;
         margin-top: 1.25rem;
-    }
-
-    .about-actions button,
-    .about-actions a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 2.75rem;
-        padding-inline: 0.875rem;
-        border: 1px solid var(--color-heading);
-        color: var(--color-heading);
-        font-weight: 700;
-    }
-
-    .about-actions button,
-    .about-actions a:hover {
-        background: var(--color-heading);
-        color: var(--color-paper);
-    }
-
-    .about-actions button:hover {
-        background: var(--color-ink);
     }
 </style>

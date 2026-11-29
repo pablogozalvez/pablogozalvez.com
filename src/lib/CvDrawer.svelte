@@ -147,7 +147,7 @@
     <div class="cv-tab" class:is-retracted={phase === "open"} bind:this={tab}>
         <button
             type="button"
-            class="cv-trigger"
+            class="button button-primary cv-trigger"
             aria-haspopup="dialog"
             aria-expanded={isActive}
             aria-controls={isActive ? "cv-drawer" : undefined}
@@ -184,7 +184,7 @@
         >
             <header class="cv-header">
                 <h2 id="cv-drawer-title" data-modal-title tabindex="-1">{$t("cv.title")}</h2>
-                <button type="button" class="cv-close" aria-label={$t("cv.close")} onclick={closeCv}>
+                <button type="button" class="button button-icon" aria-label={$t("cv.close")} onclick={closeCv}>
                     <IconClose class="w-5 h-5" />
                 </button>
             </header>
@@ -204,7 +204,7 @@
                     <a href="https://github.com/pablogozalvez" target="_blank" rel="me noopener noreferrer">GitHub</a>
                     <span aria-hidden="true">/</span>
                     <a href="https://www.linkedin.com/in/pablogozalvez/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
-                    <a class="cv-download" href={CV_PDF_URL} download={CV_PDF_FILENAME}>{$t("cv.download")}</a>
+                    <a class="button cv-download" href={CV_PDF_URL} download={CV_PDF_FILENAME}>{$t("cv.download")}</a>
                 </div>
 
                 <nav class="cv-index" aria-label={$t("cv.index.title")}>
@@ -221,7 +221,7 @@
                             <h4>{job.company} <span aria-hidden="true">|</span> {$t(key + ".role")}</h4>
                             <p class="cv-job-meta">{$t(key + ".dates")} | {$t(key + ".location")}</p>
                             <details open={job.expanded}>
-                                <summary>
+                                <summary class="button button-disclosure">
                                     <span class="when-closed">{$t("cv.showDetails")}</span>
                                     <span class="when-open">{$t("cv.hideDetails")}</span>
                                 </summary>
@@ -308,18 +308,16 @@
     .cv-trigger {
         min-height: var(--cv-tab-height);
         padding-inline: 1.0625rem;
-        background: var(--color-heading);
-        color: var(--color-paper);
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
         font-size: 0.875rem;
-        font-weight: 700;
         letter-spacing: 0.02em;
         text-transform: uppercase;
         pointer-events: auto;
     }
 
-    .cv-trigger:hover,
     .cv-handle.is-previewing .cv-trigger {
-        background: var(--color-ink);
+        background-color: var(--button-hover);
     }
 
     .cv-modal {
@@ -389,24 +387,6 @@
         outline: none !important;
     }
 
-    .cv-close {
-        display: grid;
-        flex-shrink: 0;
-        width: 2.75rem;
-        height: 2.75rem;
-        place-items: center;
-        border: 1px solid var(--color-rule);
-        background: var(--color-paper);
-        color: var(--color-heading);
-        transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-    }
-
-    .cv-close:hover {
-        border-color: var(--color-heading);
-        background: var(--color-heading);
-        color: var(--color-paper);
-    }
-
     .cv-body {
         padding: 2rem var(--cv-gutter) 3.25rem;
     }
@@ -437,17 +417,15 @@
         margin-top: 0.5625rem;
     }
 
-    .cv-links a,
+    .cv-links a:not(.cv-download),
     .cv-index a,
-    .cv-project,
-    summary span {
+    .cv-project {
         text-decoration: underline;
         text-underline-offset: 0.22em;
     }
 
     .cv-download {
         margin-inline-start: auto;
-        font-weight: 700;
     }
 
     .cv-index {
@@ -491,11 +469,6 @@
 
     .cv-job details {
         margin-top: 0.3125rem;
-    }
-
-    .cv-job summary {
-        width: fit-content;
-        color: var(--color-heading);
     }
 
     .cv-job ul,
@@ -557,7 +530,8 @@
         .cv-trigger {
             padding-inline-end: calc(1.0625rem + env(safe-area-inset-right));
             min-height: calc(var(--cv-tab-height) + env(safe-area-inset-bottom));
-            padding-bottom: env(safe-area-inset-bottom);
+            padding-bottom: calc(0.4375rem + env(safe-area-inset-bottom));
+            border-end-start-radius: 0;
         }
 
         .cv-body {

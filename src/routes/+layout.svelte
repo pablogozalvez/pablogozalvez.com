@@ -47,7 +47,7 @@
     <button
         type="button"
         onclick={scrollToTop}
-        class="scroll-top"
+        class="button button-icon scroll-top"
         aria-label={$t("common.scrollToTop")}
     >
         <IconArrowUp class="w-5 h-5" />
@@ -64,18 +64,6 @@
         inset-inline-end: max(1.25rem, env(safe-area-inset-right));
         inset-block-end: max(1.25rem, env(safe-area-inset-bottom));
         z-index: 40;
-        display: grid;
-        width: 2.75rem;
-        height: 2.75rem;
-        place-items: center;
-        border: 1px solid var(--color-heading);
-        background: var(--color-paper);
-        color: var(--color-heading);
-    }
-
-    .scroll-top:hover {
-        background: var(--color-heading);
-        color: var(--color-paper);
     }
 
     @media (max-width: 767px) {

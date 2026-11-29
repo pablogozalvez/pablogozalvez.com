@@ -88,7 +88,7 @@
         {@render projectGrid(featuredProjects)}
 
         <details class="project-archive">
-            <summary>
+            <summary class="button button-disclosure">
                 <span class="when-closed">{$t("projects.showMore")}</span>
                 <span class="when-open">{$t("projects.hideMore")}</span>
             </summary>
@@ -185,19 +185,6 @@
     .project-archive {
         margin-top: 2rem;
         border-top: 1px solid var(--color-rule);
-    }
-
-    summary {
-        width: fit-content;
-        min-height: 2.75rem;
-        padding-block: 0.625rem;
-        color: var(--color-heading);
-        font-weight: 700;
-    }
-
-    summary span {
-        text-decoration: underline;
-        text-underline-offset: 0.22em;
     }
 
     .project-archive[open] .project-grid {

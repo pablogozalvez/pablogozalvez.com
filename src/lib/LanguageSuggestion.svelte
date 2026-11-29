@@ -116,7 +116,7 @@
                     type="button"
                     on:click={() => dismiss()}
                     aria-label={copy.close}
-                    class="sheet-close"
+                    class="button button-icon"
                 >
                     <IconClose class="w-5 h-5" />
                 </button>
@@ -125,9 +125,10 @@
                 {copy.description}
             </p>
             <div class="sheet-actions">
-                <button type="button" on:click={() => dismiss()}>{copy.cancel}</button>
+                <button type="button" class="button" on:click={() => dismiss()}>{copy.cancel}</button>
                 <a
                     href={localizePath(currentPath, suggestedLocale)}
+                    class="button button-primary"
                     hreflang={suggestedLocale}
                     on:click={handleAccept}
                 >
@@ -203,42 +204,6 @@
         justify-content: flex-end;
         gap: 0.625rem;
         margin-top: 1.125rem;
-    }
-
-    .sheet-close,
-    .sheet-actions button,
-    .sheet-actions a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 2.75rem;
-        border: 1px solid var(--color-rule);
-        color: var(--color-heading);
-    }
-
-    .sheet-close {
-        width: 2.75rem;
-        flex-shrink: 0;
-    }
-
-    .sheet-actions button,
-    .sheet-actions a {
-        gap: 0.5rem;
-        padding-inline: 0.875rem;
-        border-color: var(--color-heading);
-        font-weight: 700;
-    }
-
-    .sheet-close:hover,
-    .sheet-actions button:hover,
-    .sheet-actions a {
-        border-color: var(--color-heading);
-        background: var(--color-heading);
-        color: var(--color-paper);
-    }
-
-    .sheet-actions a:hover {
-        background: var(--color-ink);
     }
 
     .language-suggestion :is(button, a):focus-visible {

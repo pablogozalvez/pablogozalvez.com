@@ -80,7 +80,7 @@
 
             <button
                 type="button"
-                class="menu-toggle"
+                class="button button-icon menu-toggle"
                 on:click={() => (isMenuOpen = true)}
                 aria-label={$t("nav.openMenu")}
                 aria-expanded={isMenuOpen}
@@ -104,7 +104,7 @@
                     <h2 id="mobile-menu-title" data-modal-title tabindex="-1">{$t("nav.menu")}</h2>
                     <button
                         type="button"
-                        class="menu-close"
+                        class="button button-icon"
                         aria-label={$t("nav.closeMenu")}
                         on:click={() => (isMenuOpen = false)}
                     >
@@ -179,14 +179,6 @@
         text-underline-offset: 0.22em;
     }
 
-    .menu-toggle,
-    .menu-close {
-        display: grid;
-        width: 2.75rem;
-        height: 2.75rem;
-        place-items: center;
-    }
-
     .menu-toggle {
         display: none;
     }
@@ -251,7 +243,7 @@
         }
 
         .menu-toggle {
-            display: grid;
+            display: inline-flex;
         }
     }
 </style>

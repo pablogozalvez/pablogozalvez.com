@@ -133,7 +133,68 @@ body {
     cursor: not-allowed;
 }
 
-:where(button, summary, [role="button"]) {
+:where(button, summary, [role="button"], .button) {
     -webkit-user-select: none;
     user-select: none;
+}
+
+.button {
+    --button-background: var(--color-paper);
+    --button-border: var(--color-rule);
+    --button-color: var(--color-heading);
+    --button-hover: #f1f5f9;
+    --button-active: #e2e8f0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.4375rem 0.875rem;
+    border: 1px solid var(--button-border);
+    border-radius: 0.1875rem;
+    background-color: var(--button-background);
+    color: var(--button-color);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background-color 140ms ease;
+}
+
+.button-primary {
+    --button-background: var(--color-heading);
+    --button-border: transparent;
+    --button-color: var(--color-paper);
+    --button-hover: #334155;
+    --button-active: var(--color-ink);
+}
+
+.button-icon {
+    min-width: 2.75rem;
+    padding-inline: 0;
+    flex-shrink: 0;
+}
+
+.button-disclosure {
+    --button-border: transparent;
+    display: list-item;
+    width: fit-content;
+    padding-block: 0.6875rem;
+}
+
+.button:not(:disabled):hover {
+    background-color: var(--button-hover);
+}
+
+.button:not(:disabled):active {
+    background-color: var(--button-active);
+}
+
+.button:disabled {
+    opacity: 0.55;
+}
+
+.button:focus-visible {
+    outline-color: var(--color-heading) !important;
+    outline-offset: 2px;
 }

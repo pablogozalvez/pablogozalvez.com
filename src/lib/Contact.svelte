@@ -240,7 +240,7 @@
                     <a href={"mailto:" + email}>{email}</a>
                     <button
                         type="button"
-                        class="copy-email"
+                        class="button button-icon"
                         on:click={copyToClipboard}
                         aria-label={copied ? $t("contact.copied") : $t("contact.copyEmail")}
                         title={$t("contact.copyEmail")}
@@ -330,7 +330,7 @@
 
                 <button
                     type="submit"
-                    class="contact-submit"
+                    class="button button-primary contact-submit"
                     disabled={formState === "sending" || formState === "success"}
                 >
                     {#if formState === "success"}
@@ -405,26 +405,6 @@
         text-underline-offset: 0.22em;
     }
 
-    .copy-email,
-    .contact-submit {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 2.75rem;
-        border: 1px solid var(--color-heading);
-        color: var(--color-heading);
-    }
-
-    .copy-email {
-        min-width: 2.75rem;
-    }
-
-    .copy-email:hover,
-    .contact-submit:not(:disabled):hover {
-        background: var(--color-heading);
-        color: var(--color-paper);
-    }
-
     .copy-status,
     .form-status {
         min-height: 1.5rem;
@@ -488,13 +468,6 @@
 
     .contact-submit {
         justify-self: start;
-        gap: 0.5rem;
-        padding-inline: 0.875rem;
-        font-weight: 700;
-    }
-
-    .contact-submit:disabled {
-        opacity: 0.7;
     }
 
     .form-error {

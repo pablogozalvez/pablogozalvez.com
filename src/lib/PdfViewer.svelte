@@ -89,6 +89,7 @@
                 <div class="pdf-toolbar">
                     <button
                         type="button"
+                        class="button button-icon"
                         on:click={zoomOut}
                         disabled={zoomLevel <= ZOOM_MIN}
                         title={$t("pdf.zoomOut")}
@@ -100,7 +101,7 @@
                     <button
                         type="button"
                         on:click={zoomReset}
-                        class="pdf-zoom"
+                        class="button button-icon pdf-zoom"
                         title={$t("pdf.resetZoom")}
                         aria-label={$t("pdf.resetZoom")}
                     >
@@ -109,6 +110,7 @@
 
                     <button
                         type="button"
+                        class="button button-icon"
                         on:click={zoomIn}
                         disabled={zoomLevel >= ZOOM_MAX}
                         title={$t("pdf.zoomIn")}
@@ -119,6 +121,7 @@
 
                     <a
                         href={pdfUrl}
+                        class="button button-icon"
                         download={downloadName}
                         title={$t("pdf.download")}
                         aria-label={$t("pdf.download")}
@@ -127,6 +130,7 @@
                     </a>
                     <button
                         type="button"
+                        class="button button-icon"
                         on:click={() => (showPdfModal = false)}
                         title={$t("pdf.close")}
                         aria-label={$t("pdf.close")}
@@ -212,28 +216,6 @@
         display: flex;
         flex-wrap: wrap;
         gap: 0.25rem;
-    }
-
-    .pdf-toolbar button,
-    .pdf-toolbar a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 2.75rem;
-        min-height: 2.75rem;
-        border: 1px solid var(--color-rule);
-        color: var(--color-heading);
-    }
-
-    .pdf-toolbar button:not(:disabled):hover,
-    .pdf-toolbar a:hover {
-        border-color: var(--color-heading);
-        background: var(--color-heading);
-        color: var(--color-paper);
-    }
-
-    .pdf-toolbar button:disabled {
-        opacity: 0.4;
     }
 
     .pdf-toolbar .pdf-zoom {
