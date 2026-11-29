@@ -9,12 +9,16 @@
     export let data;
 
     let cvDrawer;
+
+    function openCv(event) {
+        cvDrawer.openCv(event.currentTarget);
+    }
 </script>
 
 <main id="main-content" tabindex="-1">
-    <Hero />
+    <Hero onOpenCv={openCv} />
     <Projects />
-    <About onOpenCv={(event) => cvDrawer.openCv(event.currentTarget)} />
+    <About onOpenCv={openCv} />
     <Contact turnstileSiteKey={data.turnstileSiteKey} />
 </main>
 

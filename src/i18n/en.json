@@ -45,11 +45,14 @@
         "projects": "Projects",
         "contact": "Contact"
     },
+    "seo": {
+        "description": "Software engineer based in Alicante, working with Java, Spring, REST and SOAP APIs at Accenture. Explore my CV, experience and projects."
+    },
     "hero": {
         "title": "Pablo Gozálvez",
         "role": "Software Engineer / Java Backend",
         "location": "Alicante, Spain",
-        "subtitle": "I work with Java and Spring on enterprise applications. This portfolio brings together applications, tools and games I've worked on."
+        "subtitle": "I develop and maintain applications with Java and Spring at Accenture. I work with REST and SOAP APIs, optimize SQL queries and fix production issues."
     },
     "about": {
         "title": "About me",

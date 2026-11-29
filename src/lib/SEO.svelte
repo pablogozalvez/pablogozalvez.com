@@ -2,15 +2,11 @@
     import { getI18n } from "./i18n";
     import { SITE_URL } from "./site";
 
-    const { locale } = getI18n();
+    const { locale, t } = getI18n();
     const socialImage = `${SITE_URL}/img/meta/og-image.png`;
     $: isSpanish = $locale === "es";
-    $: title = isSpanish
-        ? "Pablo Gozalvez | Desarrollador de software y videojuegos"
-        : "Pablo Gozalvez | Software & Game Developer";
-    $: description = isSpanish
-        ? "Pablo Gozálvez, desarrollador de software en Alicante. Experiencia con Java, Spring y APIs. Proyectos web, herramientas y videojuegos con Unity."
-        : "Pablo Gozálvez, a software developer based in Alicante. Experience with Java, Spring and APIs. Web projects, tools and Unity games.";
+    $: title = $t("hero.title") + " | " + $t("hero.role");
+    $: description = $t("seo.description");
     $: canonicalUrl = isSpanish ? `${SITE_URL}/es` : `${SITE_URL}/`;
     $: ogLocale = isSpanish ? "es_ES" : "en_US";
     $: alternateLocale = isSpanish ? "en_US" : "es_ES";
@@ -25,7 +21,7 @@
         name: "Pablo Gozalvez",
         alternateName: "Pablo Gozálvez",
         url: `${SITE_URL}/`,
-        jobTitle: isSpanish ? "Ingeniero de software" : "Software engineer",
+        jobTitle: $t("hero.role"),
         description,
         address: {
             "@type": "PostalAddress",
@@ -38,12 +34,15 @@
             "https://pablogozalvez.itch.io/",
         ],
         knowsAbout: [
+            "Java",
+            "Spring Framework",
+            "REST APIs",
+            "SOAP",
             "Full-stack development",
             "Game development",
             "Unity",
             "SvelteKit",
             "Angular",
-            "Java",
             "C#",
         ],
     };

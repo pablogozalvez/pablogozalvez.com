@@ -1,5 +1,8 @@
 <script>
     import { getI18n } from "./i18n";
+    import { CV_PDF_FILENAME, CV_PDF_URL } from "./site";
+
+    export let onOpenCv;
 
     const { t } = getI18n();
 </script>
@@ -13,6 +16,13 @@
 
         <p class="role">{$t("hero.role")}</p>
 
+        <p class="description">{$t("hero.subtitle")}</p>
+
+        <div class="hero-actions">
+            <button type="button" class="button button-primary" aria-haspopup="dialog" on:click={onOpenCv}>{$t("cv.title")}</button>
+            <a class="button" href={CV_PDF_URL} download={CV_PDF_FILENAME}>{$t("cv.download")}</a>
+        </div>
+
         <div class="profile-links">
             <a href="mailto:pablogozalvezr@gmail.com">{$t("contact.form.email")}</a>
             <span aria-hidden="true">/</span>
@@ -20,8 +30,6 @@
             <span aria-hidden="true">/</span>
             <a href="https://www.linkedin.com/in/pablogozalvez/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
         </div>
-
-        <p class="description">{$t("hero.subtitle")}</p>
     </div>
 </section>
 
@@ -57,12 +65,19 @@
         line-height: 1.3;
     }
 
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.625rem;
+        margin-top: 1.25rem;
+    }
+
     .profile-links {
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
         gap: 0.6875rem;
-        margin-top: 0.8125rem;
+        margin-top: 0.875rem;
     }
 
     .profile-links a {
@@ -76,7 +91,7 @@
 
     .description {
         max-width: 38.5rem;
-        margin-top: 1.625rem;
+        margin-top: 1rem;
         font-size: 1.125rem;
         line-height: 1.5;
     }
@@ -92,7 +107,6 @@
         }
 
         .description {
-            margin-top: 1.0625rem;
             font-size: 1.0625rem;
         }
     }

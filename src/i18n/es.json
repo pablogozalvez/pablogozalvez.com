@@ -45,11 +45,14 @@
         "projects": "Proyectos",
         "contact": "Contacto"
     },
+    "seo": {
+        "description": "Ingeniero de software en Alicante. Trabajo en Accenture con Java, Spring y APIs REST y SOAP. Consulta mi CV, experiencia y proyectos."
+    },
     "hero": {
         "title": "Pablo Gozálvez",
         "role": "Ingeniero de software / Backend Java",
         "location": "Alicante, España",
-        "subtitle": "Trabajo con Java y Spring en aplicaciones empresariales. Aquí reúno aplicaciones, herramientas y videojuegos en los que he trabajado."
+        "subtitle": "Desarrollo y mantengo aplicaciones con Java y Spring en Accenture. Trabajo con APIs REST y SOAP, optimizo consultas SQL y resuelvo incidencias en producción."
     },
     "about": {
         "title": "Sobre mí",
