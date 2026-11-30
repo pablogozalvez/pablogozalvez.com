@@ -54,7 +54,7 @@ html {
 
 :where(.portfolio-header, .portfolio-hero, .portfolio-projects, .portfolio-about, .portfolio-contact, .portfolio-footer)
     :where(a, button, input, textarea, summary):focus-visible,
-:where(.cv-drawer) :where(a, button, summary, [tabindex]):focus-visible,
+:where(.cv-drawer, .cv-body) :where(a, button, summary, [tabindex]):focus-visible,
 :where(.cv-trigger, .scroll-top):focus-visible {
     outline-color: var(--color-heading) !important;
 }

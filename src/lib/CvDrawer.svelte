@@ -3,12 +3,15 @@
     import { cubicInOut } from "svelte/easing";
     import { Tween } from "svelte/motion";
     import { MediaQuery } from "svelte/reactivity";
+    import { cvJobs } from "./cv-experience";
     import { getI18n } from "./i18n";
     import { IconClose } from "./icons";
+    import { localizePath } from "./locales";
     import { modal } from "./modal";
-    import CvContent from "./CvContent.svelte";
+    import { getPortfolioProjects } from "./portfolio-projects";
 
-    const { t } = getI18n();
+    const { t, locale } = getI18n();
+    const selectedProjects = $derived(getPortfolioProjects($t).filter((project) => project.featured).slice(0, 2));
     const reducedMotion = new MediaQuery("(prefers-reduced-motion: reduce)", true);
     const hover = new MediaQuery("(any-hover: hover)", false);
     const motionDuration = $derived(reducedMotion.current ? 0 : 320);
@@ -57,7 +60,7 @@
         reveal.set(0, { duration: motionDuration / 2 });
     }
 
-    export function openCv(opener) {
+    function openCv(opener) {
         clearHoverTimer();
         if (isActive) return;
 
@@ -113,14 +116,6 @@
     function closeOnBackdrop(event) {
         if (event.target === event.currentTarget) closeCv();
     }
-
-    function goToSection(event) {
-        event.preventDefault();
-        const heading = document.getElementById(event.currentTarget.hash.slice(1));
-
-        heading.focus({ preventScroll: true });
-        heading.scrollIntoView({ block: "start", behavior: "instant" });
-    }
 </script>
 
 <div
@@ -141,7 +136,7 @@
             onpointermove={schedulePreview}
             onpointerdown={clearHoverTimer}
             onclick={(event) => openCv(event.currentTarget)}
-        >{$t("cv.title")}</button>
+        >{$t("cv.preview")}</button>
     </div>
 </div>
 
@@ -170,13 +165,58 @@
             style:transform={`translateX(${(1 - reveal.current) * 100}%)`}
         >
             <header class="cv-header">
-                <h2 id="cv-drawer-title" data-modal-title tabindex="-1">{$t("cv.title")}</h2>
+                <h2 id="cv-drawer-title" data-modal-title tabindex="-1">{$t("cv.preview")}</h2>
                 <button type="button" class="button button-icon" aria-label={$t("cv.close")} onclick={closeCv}>
                     <IconClose class="w-5 h-5" />
                 </button>
             </header>
 
-            <CvContent onNavigate={goToSection} />
+            <div class="cv-summary">
+                <h3 class="cv-summary-name">{$t("hero.title")}</h3>
+                <p class="cv-summary-role">{$t("hero.role")}</p>
+                <p class="cv-summary-meta">{$t("hero.location")}</p>
+
+                <section class="cv-summary-section">
+                    <h4>{$t("cv.index.experience")}</h4>
+                    <ul class="cv-summary-entries">
+                        {#each cvJobs as job (job.id)}
+                            {@const key = "cv.experience." + job.id}
+                            <li>
+                                <strong>{job.company}</strong> · {$t(key + ".role")}
+                                <span class="cv-summary-meta">{$t(key + ".dates")}</span>
+                            </li>
+                        {/each}
+                    </ul>
+                </section>
+
+                <section class="cv-summary-section">
+                    <h4>{$t("cv.index.skills")}</h4>
+                    <p>Java · Spring · REST · SOAP · SQL · Docker</p>
+                </section>
+
+                <section class="cv-summary-section">
+                    <h4>{$t("cv.index.education")}</h4>
+                    <ul class="cv-summary-entries">
+                        {#each $t("cv.education.entries") as entry (entry.title)}
+                            <li>
+                                {entry.title}
+                                <span class="cv-summary-meta">{entry.dates}</span>
+                            </li>
+                        {/each}
+                    </ul>
+                </section>
+
+                <section class="cv-summary-section">
+                    <h4>{$t("projects.title")}</h4>
+                    <ul>
+                        {#each selectedProjects as project (project.id)}
+                            <li><strong>{project.title}</strong> · {project.summary}</li>
+                        {/each}
+                    </ul>
+                </section>
+
+                <a class="button button-primary" href={localizePath("/cv", $locale)}>{$t("cv.viewFull")}</a>
+            </div>
         </div>
     </dialog>
 {/if}
@@ -184,7 +224,7 @@
 <style>
     .cv-handle,
     .cv-modal {
-        --cv-panel-width: min(53.75rem, 100vw);
+        --cv-panel-width: min(38rem, 100vw);
     }
 
     .cv-handle {
@@ -292,6 +332,55 @@
 
     .cv-header h2:focus {
         outline: none !important;
+    }
+
+    .cv-summary {
+        padding: 2rem var(--cv-gutter);
+    }
+
+    .cv-summary-name {
+        font-size: clamp(1.75rem, 5vw, 2.25rem);
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .cv-summary-role {
+        margin-top: 0.5rem;
+        font-size: 1.125rem;
+    }
+
+    .cv-summary-meta {
+        color: var(--color-heading);
+        font-size: 0.9375rem;
+    }
+
+    .cv-summary-section {
+        margin-top: 1.125rem;
+    }
+
+    .cv-summary-section h4 {
+        padding-bottom: 0.1875rem;
+        margin-bottom: 0.375rem;
+        border-bottom: 1px solid var(--color-rule);
+        color: var(--color-heading);
+        font-size: 1.0625rem;
+        font-weight: 700;
+    }
+
+    .cv-summary-section li + li {
+        margin-top: 0.1875rem;
+    }
+
+    .cv-summary-entries .cv-summary-meta {
+        display: block;
+    }
+
+    .cv-summary-entries li + li {
+        margin-top: 0.375rem;
+    }
+
+    .cv-summary .button {
+        margin-top: 1.25rem;
     }
 
     @media (prefers-reduced-motion: no-preference) {

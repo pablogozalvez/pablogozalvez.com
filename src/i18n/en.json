@@ -65,6 +65,8 @@
     },
     "cv": {
         "title": "View CV",
+        "preview": "CV summary",
+        "viewFull": "View full CV",
         "close": "Close",
         "download": "Download PDF (EN)",
         "showDetails": "Show responsibilities",
@@ -138,8 +140,8 @@
             },
             "hospitalXyz": {
                 "title": "Virtual hospital navigation tours",
-                "summary": "3D tour to help patients find radiodiagnosis ahead of their visit to Dr. Balmis Hospital.",
-                "description": "A 3D hospital tour that lets patients explore the route to radiodiagnosis before their visit. A collaborative project by Hospital Dr. Balmis, CIPFP Canastell and IES San Vicente."
+                "summary": "I built a 360° scene editor for the virtual diagnostic imaging tours at Dr. Balmis Hospital.",
+                "description": "I built a Pannellum editor for placing interactive hotspots in 360° panoramas and exporting each scene's configuration as JSON. The tour helps patients find their way to diagnostic imaging before their appointment and was a collaboration between Dr. Balmis Hospital, CIPFP Canastell and IES San Vicente."
             },
             "trickyMansion": {
                 "summary": "2D platformer with procedurally generated levels, released on Google Play and itch.io.",

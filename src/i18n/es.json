@@ -64,7 +64,9 @@
         "trackRecord": "Siempre acabo con algún proyecto entre manos. Aquí he reunido varios: aplicaciones, herramientas y juegos en los que he trabajado."
     },
     "cv": {
-        "title": "Vista CV",
+        "title": "Ver CV",
+        "preview": "Resumen del CV",
+        "viewFull": "Ver CV completo",
         "close": "Cerrar",
         "download": "Descargar PDF (EN)",
         "showDetails": "Ver funciones",
@@ -138,8 +140,8 @@
             },
             "hospitalXyz": {
                 "title": "Recorridos virtuales de guiado intrahospitalario",
-                "summary": "Recorrido 3D hasta radiodiagnóstico para preparar la visita al Hospital Dr. Balmis.",
-                "description": "Un recorrido 3D por el hospital para que los pacientes puedan conocer el trayecto hasta radiodiagnóstico antes de su visita. Un proyecto colaborativo del Hospital Dr. Balmis, el CIPFP Canastell y el IES San Vicente."
+                "summary": "Creé un editor de escenas 360° para los recorridos virtuales de radiodiagnóstico del Hospital Dr. Balmis.",
+                "description": "Creé un editor con Pannellum para colocar puntos interactivos en panorámicas 360° y exportar la configuración de cada escena en JSON. El recorrido ayuda a los pacientes a orientarse antes de su visita a radiodiagnóstico y fue un proyecto conjunto del Hospital Dr. Balmis, el CIPFP Canastell y el IES San Vicente."
             },
             "trickyMansion": {
                 "summary": "Plataformas en 2D con niveles generados proceduralmente, publicado en Google Play e itch.io.",

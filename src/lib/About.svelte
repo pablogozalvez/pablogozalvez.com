@@ -1,10 +1,9 @@
 <script>
     import { getI18n } from "./i18n";
+    import { localizePath } from "./locales";
     import { CV_PDF_FILENAME, CV_PDF_URL } from "./site";
 
-    export let onOpenCv;
-
-    const { t } = getI18n();
+    const { t, locale } = getI18n();
 </script>
 
 <section id="about" class="portfolio-about" aria-labelledby="about-title">
@@ -18,7 +17,7 @@
         </div>
 
         <div class="about-actions">
-            <button type="button" class="button button-primary" aria-haspopup="dialog" on:click={onOpenCv}>{$t("cv.title")}</button>
+            <a class="button button-primary" href={localizePath("/cv", $locale)}>{$t("cv.title")}</a>
             <a class="button" href={CV_PDF_URL} download={CV_PDF_FILENAME}>{$t("cv.download")}</a>
         </div>
     </div>

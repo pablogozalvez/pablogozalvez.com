@@ -7,20 +7,14 @@
     import CvDrawer from "../lib/CvDrawer.svelte";
 
     export let data;
-
-    let cvDrawer;
-
-    function openCv(event) {
-        cvDrawer.openCv(event.currentTarget);
-    }
 </script>
 
 <main id="main-content" tabindex="-1">
     <Hero />
     <Projects />
-    <About onOpenCv={openCv} />
+    <About />
     <Contact turnstileSiteKey={data.turnstileSiteKey} />
 </main>
 
 <Footer />
-<CvDrawer bind:this={cvDrawer} />
+<CvDrawer />

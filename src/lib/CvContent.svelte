@@ -1,15 +1,11 @@
 <script>
+    import { cvJobs } from "./cv-experience";
     import { getI18n } from "./i18n";
     import { getPortfolioProjects } from "./portfolio-projects";
     import { CV_PDF_FILENAME, CV_PDF_URL } from "./site";
 
-    let { standalone = false, onNavigate } = $props();
     const { t } = getI18n();
     const projects = $derived(getPortfolioProjects($t));
-    const jobs = [
-        { id: "accenture", company: "Accenture", expanded: true },
-        { id: "university", company: "Universidad de Alicante", expanded: false },
-    ];
     const sections = [
         { id: "cv-experience-title", label: "cv.index.experience" },
         { id: "cv-skills-title", label: "cv.index.skills" },
@@ -19,10 +15,10 @@
 
 </script>
 
-<div class="cv-body" class:standalone>
+<div class="cv-body">
     <div class="cv-identity">
         <div>
-            <svelte:element this={standalone ? "h1" : "h3"} class="cv-name">{$t("hero.title")}</svelte:element>
+            <h1 class="cv-name">{$t("hero.title")}</h1>
             <p class="cv-role">{$t("hero.role")}</p>
         </div>
         <p>{$t("hero.location")}</p>
@@ -39,18 +35,18 @@
 
     <nav class="cv-index" aria-label={$t("cv.index.title")}>
         {#each sections as section (section.id)}
-            <a href={"#" + section.id} onclick={onNavigate}>{$t(section.label)}</a>
+            <a href={"#" + section.id}>{$t(section.label)}</a>
         {/each}
     </nav>
 
     <section class="cv-section" aria-labelledby="cv-experience-title">
-        <svelte:element this={standalone ? "h2" : "h3"} id="cv-experience-title" class="cv-section-title" tabindex="-1">{$t("cv.experience.title")}</svelte:element>
-        {#each jobs as job (job.id)}
+        <h2 id="cv-experience-title" class="cv-section-title" tabindex="-1">{$t("cv.experience.title")}</h2>
+        {#each cvJobs as job (job.id)}
             {@const key = "cv.experience." + job.id}
             <article class="cv-job">
-                <svelte:element this={standalone ? "h3" : "h4"} class="cv-job-title">{job.company} <span aria-hidden="true">|</span> {$t(key + ".role")}</svelte:element>
+                <h3 class="cv-job-title">{job.company} <span aria-hidden="true">|</span> {$t(key + ".role")}</h3>
                 <p class="cv-job-meta">{$t(key + ".dates")} | {$t(key + ".location")}</p>
-                <details open={standalone || job.expanded}>
+                <details open>
                     <summary class="button button-disclosure">
                         <span class="when-closed">{$t("cv.showDetails")}</span>
                         <span class="when-open">{$t("cv.hideDetails")}</span>
@@ -66,7 +62,7 @@
     </section>
 
     <section class="cv-section" aria-labelledby="cv-skills-title">
-        <svelte:element this={standalone ? "h2" : "h3"} id="cv-skills-title" class="cv-section-title" tabindex="-1">{$t("cv.skills.title")}</svelte:element>
+        <h2 id="cv-skills-title" class="cv-section-title" tabindex="-1">{$t("cv.skills.title")}</h2>
         <ul class="cv-list">
             {#each $t("cv.skills.entries") as entry (entry.label)}
                 <li><strong>{entry.label}:</strong> {entry.value}</li>
@@ -75,7 +71,7 @@
     </section>
 
     <section class="cv-section" aria-labelledby="cv-education-title">
-        <svelte:element this={standalone ? "h2" : "h3"} id="cv-education-title" class="cv-section-title" tabindex="-1">{$t("cv.education.title")}</svelte:element>
+        <h2 id="cv-education-title" class="cv-section-title" tabindex="-1">{$t("cv.education.title")}</h2>
         <p><strong>IES San Vicente</strong></p>
         <ul class="cv-list cv-entries">
             {#each $t("cv.education.entries") as entry (entry.title)}
@@ -88,7 +84,7 @@
     </section>
 
     <section class="cv-section" aria-labelledby="cv-projects-title">
-        <svelte:element this={standalone ? "h2" : "h3"} id="cv-projects-title" class="cv-section-title" tabindex="-1">{$t("cv.index.projects")}</svelte:element>
+        <h2 id="cv-projects-title" class="cv-section-title" tabindex="-1">{$t("cv.index.projects")}</h2>
         <ul class="cv-list cv-entries">
             {#each projects as project (project.id)}
                 <li>
@@ -103,7 +99,9 @@
 
 <style>
     .cv-body {
-        padding: 2rem var(--cv-gutter, 0px) 3.25rem;
+        width: min(53.75rem, calc(100% - 2.625rem));
+        margin-inline: auto;
+        padding-block: clamp(2rem, 5vw, 3.75rem) 3.25rem;
     }
 
     .cv-identity {
@@ -221,17 +219,7 @@
         display: none;
     }
 
-    .cv-body.standalone {
-        width: min(53.75rem, calc(100% - 2.625rem));
-        margin-inline: auto;
-        padding-block-start: clamp(2rem, 5vw, 3.75rem);
-    }
-
     @media (max-width: 767px) {
-        .cv-body {
-            padding-top: 1.625rem;
-        }
-
         .cv-identity {
             display: block;
         }
