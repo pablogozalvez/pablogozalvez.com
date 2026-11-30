@@ -6,8 +6,8 @@
     export let isCvPage = false;
 
     const { locale, t } = getI18n();
-    const socialImage = `${SITE_URL}/img/meta/og-image.png`;
     $: isSpanish = $locale === "es";
+    $: socialImage = `${SITE_URL}/img/meta/og-image-${isSpanish ? "es" : "en"}.png`;
     $: profileTitle = $t("hero.title") + " | " + $t("hero.role");
     $: title = isCvPage ? "CV | " + profileTitle : profileTitle;
     $: description = $t(isCvPage ? "seo.cvDescription" : "seo.description");
