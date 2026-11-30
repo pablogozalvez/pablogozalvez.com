@@ -5,7 +5,7 @@
     import { MediaQuery } from "svelte/reactivity";
     import { cvJobs } from "./cv-experience";
     import { getI18n } from "./i18n";
-    import { IconClose } from "./icons";
+    import { IconArrowUp, IconClose } from "./icons";
     import { localizePath } from "./locales";
     import { modal } from "./modal";
     import { getPortfolioProjects } from "./portfolio-projects";
@@ -171,8 +171,9 @@
                 </button>
             </header>
 
-            <div class="cv-summary">
-                <h3 class="cv-summary-name">{$t("hero.title")}</h3>
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex (Permite desplazar el resumen con el teclado.) -->
+            <div class="cv-summary" role="region" aria-labelledby="cv-summary-name" tabindex="0">
+                <h3 class="cv-summary-name" id="cv-summary-name">{$t("hero.title")}</h3>
                 <p class="cv-summary-role">{$t("hero.role")}</p>
                 <p class="cv-summary-meta">{$t("hero.location")}</p>
 
@@ -214,9 +215,14 @@
                         {/each}
                     </ul>
                 </section>
-
-                <a class="button button-primary" href={localizePath("/cv", $locale)}>{$t("cv.viewFull")}</a>
             </div>
+
+            <footer class="cv-footer">
+                <a class="cv-footer-link" href={localizePath("/cv", $locale)}>
+                    <span>{$t("cv.viewFull")}</span>
+                    <IconArrowUp class="w-4 h-4 rotate-90" />
+                </a>
+            </footer>
         </div>
     </dialog>
 {/if}
@@ -302,18 +308,15 @@
         --cv-gutter: clamp(1.3125rem, 5vw, 3rem);
         position: absolute;
         inset: 0 0 0 auto;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
         width: var(--cv-panel-width);
-        overflow-y: auto;
-        overscroll-behavior: contain;
         background: var(--color-paper);
         color: var(--color-ink);
         box-shadow: -1px 0 var(--color-rule);
     }
 
     .cv-header {
-        position: sticky;
-        top: 0;
-        z-index: 1;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -336,6 +339,32 @@
 
     .cv-summary {
         padding: 2rem var(--cv-gutter);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .cv-summary:focus-visible {
+        outline-offset: -4px;
+    }
+
+    .cv-footer {
+        display: flex;
+        justify-content: center;
+        padding: 0.5rem var(--cv-gutter) calc(0.5rem + env(safe-area-inset-bottom));
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .cv-footer-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 2.75rem;
+        color: var(--color-heading);
+    }
+
+    .cv-footer-link span {
+        text-decoration: underline;
+        text-underline-offset: 0.22em;
     }
 
     .cv-summary-name {
@@ -377,10 +406,6 @@
 
     .cv-summary-entries li + li {
         margin-top: 0.375rem;
-    }
-
-    .cv-summary .button {
-        margin-top: 1.25rem;
     }
 
     @media (prefers-reduced-motion: no-preference) {

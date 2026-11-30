@@ -85,9 +85,9 @@
                 "dates": "jun. 2025 – actualidad",
                 "location": "Alicante / remoto",
                 "details": [
-                    "Desarrollé y mantuve aplicaciones empresariales con Java, JSP y Spring Framework.",
-                    "Desarrollé y mantuve servicios SOAP para una plataforma de venta de billetes de tren utilizada por más de 500 agencias de viajes. Creé desde cero un servicio de respaldo para recuperar el sistema de ventas anterior en caso de fallo del nuevo.",
-                    "Diagnostiqué y resolví incidencias de producción en servicios backend, APIs e integraciones con bases de datos."
+                    "Desarrollo y mantenimiento de aplicaciones empresariales con Java, JSP y Spring Framework.",
+                    "Desarrollo y mantenimiento de servicios SOAP para una plataforma de venta de billetes de tren que utilizan más de 500 agencias de viajes. Creación desde cero de un servicio de respaldo para restablecer el sistema de ventas anterior si falla el nuevo.",
+                    "Diagnóstico y resolución de incidencias de producción en servicios backend, APIs e integraciones con bases de datos."
                 ]
             },
             "university": {
