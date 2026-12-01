@@ -2,7 +2,7 @@ import { AVAILABLE_LOCALES, localizePath } from "#lib/locales.js";
 import { SITE_URL } from "#lib/site.js";
 
 export async function GET() {
-    const lastmod = "2026-10-04";
+    const lastmod = "2026-11-30";
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${AVAILABLE_LOCALES.map(
