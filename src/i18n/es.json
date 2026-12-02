@@ -47,13 +47,14 @@
         "cv": "CV"
     },
     "seo": {
-        "cvDescription": "CV de Pablo Gozálvez. Experiencia en backend Java en Accenture, tecnologías, formación y proyectos.",
+        "cvDescription": "CV de Pablo Gozálvez, ingeniero de backend Java en Alicante. Desarrollo aplicaciones con Spring y servicios SOAP para una plataforma de venta de billetes de tren.",
         "description": "Ingeniero de software en Alicante. Trabajo en Accenture con Java, Spring y APIs REST y SOAP. Consulta mi CV, experiencia y proyectos.",
         "imageAlt": "Pablo Gozálvez, ingeniero de software especializado en backend Java, con capturas de OutReal y de los recorridos virtuales de guiado intrahospitalario."
     },
     "hero": {
         "title": "Pablo Gozálvez",
         "role": "Ingeniero de software / Backend Java",
+        "specialty": "Ingeniero de backend Java",
         "location": "Alicante, España",
         "subtitle": "Desarrollo y mantengo aplicaciones con Java y Spring en Accenture. Trabajo con APIs REST y SOAP, optimizo consultas SQL y resuelvo incidencias en producción."
     },
@@ -61,9 +62,11 @@
         "title": "Sobre mí",
         "p1": "Empecé haciendo programas por mi cuenta y acabé dedicándome a esto. Me gusta entender cómo funcionan las cosas y tener margen para probar ideas, ya sea en una aplicación, una herramienta o un videojuego.",
         "p2": "Ahora trabajo en Accenture, desarrollando y manteniendo aplicaciones con Java y Spring. Mi día a día incluye trabajar con APIs REST y SOAP, revisar consultas SQL y resolver incidencias en producción. También estoy cursando la especialización en Inteligencia Artificial y Big Data.",
+        "viewExperience": "Ver mi experiencia profesional",
         "trackRecord": "Siempre acabo con algún proyecto entre manos. Aquí he reunido varios: aplicaciones, herramientas y juegos en los que he trabajado."
     },
     "cv": {
+        "heading": "CV de Pablo Gozálvez",
         "title": "Ver CV",
         "preview": "Resumen del CV",
         "viewFull": "Ver CV completo",
@@ -85,8 +88,9 @@
                 "dates": "jun. 2025 – actualidad",
                 "location": "Alicante / remoto",
                 "details": [
+                    "Desarrollo y mantengo servicios SOAP para una plataforma de venta de billetes de tren que utilizan más de 500 agencias de viajes.",
+                    "Desarrollé desde cero un servicio de respaldo para volver a comprar exactamente el mismo billete en el sistema anterior en caso de rollback.",
                     "Desarrollo y mantenimiento de aplicaciones empresariales con Java, JSP y Spring Framework.",
-                    "Desarrollo y mantenimiento de servicios SOAP para una plataforma de venta de billetes de tren que utilizan más de 500 agencias de viajes. Creación desde cero de un servicio de respaldo para restablecer el sistema de ventas anterior si falla el nuevo.",
                     "Diagnóstico y resolución de incidencias de producción en servicios backend, APIs e integraciones con bases de datos."
                 ]
             },
@@ -95,8 +99,8 @@
                 "dates": "feb. 2023 – jul. 2023",
                 "location": "Alicante / presencial",
                 "details": [
+                    "Reduje el volumen de datos enviados y eliminé llamadas duplicadas para que las incidencias cargaran antes en la plataforma de soporte de la universidad. Usé peticiones asíncronas y optimicé las consultas a la base de datos para acortar los tiempos de respuesta.",
                     "Rediseñé las vistas de tickets y los flujos de historial en la plataforma interna de soporte informático de la universidad con PHP, JavaScript, HTML y CSS.",
-                    "Mejoré los tiempos de carga y de respuesta del servidor reduciendo los datos enviados, usando peticiones asíncronas, eliminando llamadas duplicadas y optimizando consultas a la base de datos.",
                     "Di soporte de software y hardware al personal académico y administrativo. Instalé, configuré y mantuve equipos informáticos y software."
                 ]
             }
@@ -135,10 +139,13 @@
         "openPdf": "Abrir documento PDF",
         "items": {
             "outreal": {
+                "imageAlt": "Tres pantallas de móvil con fotos de perfil que marcan ubicaciones en el mapa central.",
                 "summary": "Aplicación móvil para encontrar planes y conocer gente cerca, con mapa y avisos de proximidad.",
                 "description": "Desarrollé una app móvil para encontrar planes cerca. Integré Capacitor para obtener la ubicación en segundo plano y usé PostGIS para filtrar por distancia desde PostgreSQL."
             },
             "hospitalXyz": {
+                "imageAlt": "Vista de una sala de diagnóstico por imagen con una tira de miniaturas para pasar de una sala a otra.",
+                "articleLabel": "Leer el artículo del CIPFP Canastell sobre el recorrido hospitalario",
                 "title": "Recorridos virtuales de guiado intrahospitalario",
                 "summary": "Creé un editor de escenas 360° para los recorridos virtuales de radiodiagnóstico del Hospital Dr. Balmis.",
                 "description": "Creé un editor con Pannellum para colocar puntos interactivos en panorámicas 360° y exportar la configuración de cada escena en JSON. El recorrido ayuda a los pacientes a orientarse antes de su visita a radiodiagnóstico y fue un proyecto conjunto del Hospital Dr. Balmis, el CIPFP Canastell y el IES San Vicente."
@@ -148,6 +155,7 @@
                 "description": "Un plataformas 2D con niveles generados aleatoriamente, enemigos y trampas. Desarrollado con Unity y publicado en Google Play e itch.io."
             },
             "pseudoBlocks": {
+                "imageAlt": "Bloques de colores anidados y una paleta de instrucciones a la derecha.",
                 "summary": "Entorno de programación por bloques con lexer y parser propios.",
                 "description": "Creé un editor visual de pseudocódigo en C# y WinForms. Separé el editor del intérprete e implementé un lexer y un parser propios para que PseudoPlayer pudiera ejecutar los programas exportados."
             },
@@ -156,6 +164,7 @@
                 "description": "Un videojuego desarrollado en 48 horas para una game jam, donde obtuvo un premio."
             },
             "scrollCarousel": {
+                "imageAlt": "Fila horizontal de iconos con una opción para activar el desplazamiento infinito.",
                 "summary": "Carrusel con desplazamiento e inercia para interfaces de Unity, publicado en la Asset Store.",
                 "description": "Un componente para crear carruseles con desplazamiento e inercia en interfaces de Unity. Está publicado en la Asset Store y tiene el código disponible en GitHub."
             },
@@ -164,6 +173,7 @@
                 "description": "Una recreación de Super Mario para navegador, hecha con Phaser y JavaScript. Incluye físicas de plataformas y generación de niveles."
             },
             "jokerAssistant": {
+                "imageAlt": "Editor de acciones con campos para la palabra que se pronuncia, el ejecutable y sus parámetros.",
                 "summary": "Asistente de escritorio que ejecuta acciones mediante comandos de voz.",
                 "description": "Un asistente de escritorio que reconoce comandos de voz y ejecuta acciones mediante Microsoft Speech API. Desarrollado con C# y WinForms."
             }

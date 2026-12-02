@@ -47,13 +47,14 @@
         "cv": "CV"
     },
     "seo": {
-        "cvDescription": "Pablo Gozálvez’s CV. Java backend experience at Accenture, technical skills, education and selected projects.",
+        "cvDescription": "Pablo Gozálvez’s CV: Java backend engineer in Alicante with experience building Spring applications and SOAP services for a rail ticketing platform.",
         "description": "Software engineer based in Alicante, working with Java, Spring, REST and SOAP APIs at Accenture. Explore my CV, experience and projects.",
         "imageAlt": "Pablo Gozálvez, Java backend software engineer, with screenshots of OutReal and the virtual hospital navigation tours."
     },
     "hero": {
         "title": "Pablo Gozálvez",
         "role": "Software Engineer / Java Backend",
+        "specialty": "Java Backend Engineer",
         "location": "Alicante, Spain",
         "subtitle": "I develop and maintain applications with Java and Spring at Accenture. I work with REST and SOAP APIs, optimize SQL queries and fix production issues."
     },
@@ -61,9 +62,11 @@
         "title": "About me",
         "p1": "I started making programs on my own and ended up doing this for a living. I like understanding how things work and having room to try out ideas, whether in an application, a tool or a game.",
         "p2": "I now work at Accenture, developing and maintaining Java and Spring applications. My day-to-day work includes REST and SOAP APIs, reviewing SQL queries and fixing production issues. I'm also taking a specialization course in Artificial Intelligence and Big Data.",
+        "viewExperience": "View my work experience",
         "trackRecord": "I always seem to have a project on the go. Here are a few of them: applications, tools and games I've worked on."
     },
     "cv": {
+        "heading": "Pablo Gozálvez’s CV",
         "title": "View CV",
         "preview": "CV summary",
         "viewFull": "View full CV",
@@ -85,8 +88,9 @@
                 "dates": "Jun 2025 – Present",
                 "location": "Alicante / Remote",
                 "details": [
+                    "Built and maintained SOAP services for a rail ticketing platform used by more than 500 travel agencies.",
+                    "Developed a fallback service from scratch to repurchase the exact same ticket in the legacy system during a rollback.",
                     "Developed and maintained enterprise applications using Java, JSP, and Spring Framework.",
-                    "Built and maintained SOAP services for a rail ticketing platform used by more than 500 travel agencies. Developed a fallback service from scratch to restore the legacy sales system if the new system fails.",
                     "Diagnosed and resolved production issues across backend services, APIs, and database integrations."
                 ]
             },
@@ -95,8 +99,8 @@
                 "dates": "Feb 2023 – Jul 2023",
                 "location": "Alicante / On-site",
                 "details": [
+                    "Reduced the data sent and eliminated duplicate calls in the university’s IT support platform so tickets loaded faster. Used asynchronous requests and optimized database queries to improve response times.",
                     "Redesigned ticket views and history workflows in the university's internal IT ticketing platform using PHP, JavaScript, HTML, and CSS.",
-                    "Improved ticket loading and server response times by reducing the data sent, using asynchronous requests, eliminating duplicate calls, and optimizing database queries.",
                     "Provided software and hardware support to academic and administrative staff. Installed, configured, and maintained computer equipment and software."
                 ]
             }
@@ -135,10 +139,13 @@
         "openPdf": "Open PDF document",
         "items": {
             "outreal": {
+                "imageAlt": "Three mobile screens with profile photos marking locations on the central map.",
                 "summary": "Mobile app for finding things to do and meeting people nearby, with a map and proximity alerts.",
                 "description": "I built a mobile app for finding nearby activities. I integrated Capacitor to track location in the background and used PostGIS to filter by distance in PostgreSQL."
             },
             "hospitalXyz": {
+                "imageAlt": "View into a hospital scanner room, with a strip of thumbnails for navigating between rooms.",
+                "articleLabel": "Read the CIPFP Canastell article about the hospital tour",
                 "title": "Virtual hospital navigation tours",
                 "summary": "I built a 360° scene editor for the virtual diagnostic imaging tours at Dr. Balmis Hospital.",
                 "description": "I built a Pannellum editor for placing interactive hotspots in 360° panoramas and exporting each scene's configuration as JSON. The tour helps patients find their way to diagnostic imaging before their appointment and was a collaboration between Dr. Balmis Hospital, CIPFP Canastell and IES San Vicente."
@@ -148,6 +155,7 @@
                 "description": "A 2D platformer with randomly generated levels, enemies and traps. Developed with Unity and released on Google Play and itch.io."
             },
             "pseudoBlocks": {
+                "imageAlt": "Color-coded blocks nested inside one another, with a palette of instructions on the right.",
                 "summary": "Block-based programming environment with a custom lexer and parser.",
                 "description": "I built a visual pseudocode editor in C# and WinForms. I separated the editor from the interpreter and wrote a lexer and parser so PseudoPlayer could run exported programs."
             },
@@ -156,6 +164,7 @@
                 "description": "A game developed in 48 hours for a game jam, where it won an award."
             },
             "scrollCarousel": {
+                "imageAlt": "A horizontal row of icons with an option to enable infinite scrolling.",
                 "summary": "Inertial scrolling carousel for Unity interfaces, published on the Asset Store.",
                 "description": "A component for creating carousels with scrolling and inertia in Unity interfaces. It is published on the Asset Store, with source code available on GitHub."
             },
@@ -164,6 +173,7 @@
                 "description": "A browser-based recreation of Super Mario, made with Phaser and JavaScript. It includes platforming physics and level generation."
             },
             "jokerAssistant": {
+                "imageAlt": "An action editor with fields for a spoken keyword, an executable and its parameters.",
                 "summary": "Desktop assistant that performs actions in response to voice commands.",
                 "description": "A desktop assistant that recognizes voice commands and performs actions using Microsoft Speech API. Developed with C# and WinForms."
             }

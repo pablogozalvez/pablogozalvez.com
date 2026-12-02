@@ -35,7 +35,7 @@
                     href={project.href}
                     target={project.pdf ? undefined : "_blank"}
                     rel={project.pdf ? undefined : "noopener noreferrer"}
-                    aria-label={project.title + ": " + (project.linkLabel || $t(project.pdf ? "projects.openPdf" : "projects.openProject"))}
+                    aria-label={project.imageAlt ? undefined : project.title + ": " + (project.linkLabel || $t(project.pdf ? "projects.openPdf" : "projects.openProject"))}
                     on:click={(event) => {
                         if (project.pdf) openPdf(event, project.pdf, project.title);
                     }}
@@ -43,7 +43,7 @@
                     <img
                         class="project-image"
                         src={project.image}
-                        alt=""
+                        alt={project.imageAlt}
                         loading="lazy"
                         decoding="async"
                         width="600"

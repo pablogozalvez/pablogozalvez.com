@@ -17,7 +17,7 @@
         </div>
 
         <div class="about-actions">
-            <a class="button button-primary" href={localizePath("/cv", $locale)}>{$t("cv.title")}</a>
+            <a class="button button-primary" href={localizePath("/cv#cv-experience-title", $locale)}>{$t("about.viewExperience")}</a>
             <a class="button" href={CV_PDF_URL} download={CV_PDF_FILENAME}>{$t("cv.download")}</a>
         </div>
     </div>

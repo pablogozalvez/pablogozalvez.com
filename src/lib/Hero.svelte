@@ -10,11 +10,9 @@
 <section id="home" class="portfolio-hero">
     <div class="page-width">
         <div class="identity">
-            <h1>{$t("hero.title")}</h1>
+            <h1>{$t("hero.title")} <span class="role">{$t("hero.specialty")}</span></h1>
             <span class="location">{$t("hero.location")}</span>
         </div>
-
-        <p class="role">{$t("hero.role")}</p>
 
         <p class="description">{$t("hero.subtitle")}</p>
 
@@ -63,8 +61,11 @@
     }
 
     .role {
+        display: block;
         margin-top: 0.5625rem;
         font-size: clamp(1.125rem, 2.15vw, 1.5rem);
+        font-weight: 400;
+        letter-spacing: normal;
         line-height: 1.3;
     }
 

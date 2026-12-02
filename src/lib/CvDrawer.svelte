@@ -186,6 +186,11 @@
                             <li>
                                 <strong>{job.company}</strong> · {$t(key + ".role")}
                                 <span class="cv-summary-meta">{$t(key + ".dates")}</span>
+                                <ul class="cv-highlights">
+                                    {#each $t(key + ".details").slice(0, job.previewDetailCount) as detail}
+                                        <li>{detail}</li>
+                                    {/each}
+                                </ul>
                             </li>
                         {/each}
                     </ul>
@@ -386,6 +391,12 @@
 
     .cv-summary-section {
         margin-top: 1.125rem;
+    }
+
+    .cv-highlights {
+        margin-top: 0.375rem;
+        padding-inline-start: 1.25rem;
+        list-style: square;
     }
 
     .cv-summary-section h4 {

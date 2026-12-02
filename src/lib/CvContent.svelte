@@ -18,7 +18,7 @@
 <div class="cv-body">
     <div class="cv-identity">
         <div>
-            <h1 class="cv-name">{$t("hero.title")}</h1>
+            <h1 class="cv-name">{$t("cv.heading")}</h1>
             <p class="cv-role">{$t("hero.role")}</p>
         </div>
         <p>{$t("hero.location")}</p>

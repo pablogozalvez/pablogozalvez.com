@@ -88,16 +88,17 @@ const catalogue = [
 
 export function getPortfolioProjects(t) {
     return catalogue.map(({ key, topicKeys = [], extraTags = [], sourceCode, linkLabelKey, ...project }) => {
-        const copy = "projects.items." + key;
+        const copy = t("projects.items." + key);
 
         return {
             ...project,
             href: project.pdf || project.link || project.article,
             linkLabel: linkLabelKey && t(linkLabelKey),
-            title: project.title ?? t(copy + ".title"),
-            description: t(copy + ".description"),
-            summary: t(copy + ".summary"),
-            articleType: sourceCode ? t("projects.sourceCode") : project.articleType,
+            title: project.title ?? copy.title,
+            imageAlt: copy.imageAlt ?? "",
+            description: copy.description,
+            summary: copy.summary,
+            articleType: sourceCode ? t("projects.sourceCode") : copy.articleLabel ?? project.articleType,
             tags: [...project.stack, ...extraTags, ...topicKeys.map((topic) => t("projectTags." + topic))],
         };
     });
