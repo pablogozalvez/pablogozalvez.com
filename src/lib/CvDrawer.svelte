@@ -14,8 +14,9 @@
     const selectedProjects = $derived(getPortfolioProjects($t).filter((project) => project.featured).slice(0, 2));
     const reducedMotion = new MediaQuery("(prefers-reduced-motion: reduce)", true);
     const hover = new MediaQuery("(any-hover: hover)", false);
+    const mobile = new MediaQuery("(width < 768px)", false);
     const motionDuration = $derived(reducedMotion.current ? 0 : 320);
-    const canPreview = $derived(hover.current && !reducedMotion.current);
+    const canPreview = $derived(!mobile.current && hover.current && !reducedMotion.current);
     const reveal = new Tween(0, { easing: cubicInOut });
     const shade = new Tween(0, { easing: cubicInOut });
     let phase = $state("closed");
@@ -162,7 +163,7 @@
 
         <div
             class="cv-drawer"
-            style:transform={`translateX(${(1 - reveal.current) * 100}%)`}
+            style:--cv-offset={`${(1 - reveal.current) * 100}%`}
         >
             <header class="cv-header">
                 <h2 id="cv-drawer-title" data-modal-title tabindex="-1">{$t("cv.preview")}</h2>
@@ -259,7 +260,6 @@
     }
 
     .cv-trigger {
-        min-height: var(--cv-tab-height);
         padding-inline: 1.0625rem;
         border-start-end-radius: 0;
         border-end-end-radius: 0;
@@ -311,6 +311,7 @@
         display: grid;
         grid-template-rows: auto minmax(0, 1fr) auto;
         width: var(--cv-panel-width);
+        transform: translateX(var(--cv-offset));
         background: var(--color-paper);
         color: var(--color-ink);
         box-shadow: -1px 0 var(--color-rule);
@@ -420,20 +421,90 @@
         }
     }
 
-    @media (max-width: 767px) {
+    @media (width < 768px) {
+        .cv-handle {
+            position: static;
+            z-index: auto;
+            width: auto;
+            transform: none;
+        }
+
         .cv-tab {
-            inset: auto 100% 0 auto;
-            width: 100vw;
-            justify-content: flex-end;
-            border-top: 1px solid var(--color-rule);
-            background: var(--color-paper);
+            position: static;
+            width: auto;
+        }
+
+        .cv-tab.is-retracted {
+            transform: none;
         }
 
         .cv-trigger {
-            padding-inline-end: calc(1.0625rem + env(safe-area-inset-right));
-            min-height: calc(var(--cv-tab-height) + env(safe-area-inset-bottom));
-            padding-bottom: calc(0.4375rem + env(safe-area-inset-bottom));
-            border-end-start-radius: 0;
+            --button-background: var(--color-paper);
+            --button-border: var(--color-rule);
+            --button-color: var(--color-heading);
+            --button-hover: #f1f5f9;
+            --button-active: #e2e8f0;
+            padding-inline: 0.875rem;
+            border-radius: 0.1875rem;
+            font-size: 0.9375rem;
+            letter-spacing: normal;
+            text-transform: none;
+        }
+
+        .cv-shade {
+            background: #10141866;
+        }
+
+        .cv-drawer {
+            --cv-gutter: 1.3125rem;
+            inset: auto 0 0;
+            width: 100%;
+            height: min(86dvh, 43rem);
+            overflow: hidden;
+            transform: translateY(var(--cv-offset));
+            border-radius: 1rem 1rem 0 0;
+            box-shadow: 0 -0.5rem 2rem #10141826;
+        }
+
+        .cv-header {
+            min-height: 3.75rem;
+            padding-block: 0.375rem;
+        }
+
+        .cv-header h2 {
+            font-size: 1.125rem;
+        }
+
+        .cv-header button {
+            --button-border: transparent;
+            --button-background: #f1f5f9;
+            --button-hover: #e2e8f0;
+        }
+
+        .cv-summary {
+            padding-block: 1.25rem 1.5rem;
+        }
+
+        .cv-footer {
+            padding-block: 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+        }
+
+        .cv-footer-link {
+            justify-content: space-between;
+            width: 100%;
+            padding: 0.625rem 0.875rem;
+            border-radius: 0.1875rem;
+            background: var(--color-heading);
+            color: var(--color-paper);
+            font-weight: 700;
+        }
+
+        .cv-footer-link:hover {
+            background: #334155;
+        }
+
+        .cv-footer-link span {
+            text-decoration: none;
         }
     }
 </style>

@@ -66,10 +66,4 @@
         inset-block-end: max(1.25rem, env(safe-area-inset-bottom));
         z-index: 40;
     }
-
-    @media (max-width: 767px) {
-        .scroll-top {
-            inset-block-end: calc(var(--cv-tab-height) + 1.25rem + env(safe-area-inset-bottom));
-        }
-    }
 </style>

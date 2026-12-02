@@ -1,4 +1,5 @@
 <script>
+    import CvDrawer from "./CvDrawer.svelte";
     import { getI18n } from "./i18n";
     import { localizePath } from "./locales";
     import { CV_PDF_FILENAME, CV_PDF_URL } from "./site";
@@ -19,7 +20,10 @@
 
         <div class="hero-actions">
             <a class="button button-primary" href={localizePath("/cv", $locale)}>{$t("cv.title")}</a>
-            <a class="button" href={CV_PDF_URL} download={CV_PDF_FILENAME}>{$t("cv.download")}</a>
+            <CvDrawer />
+            <div class="download-action">
+                <a class="button" href={CV_PDF_URL} download={CV_PDF_FILENAME}>{$t("cv.download")}</a>
+            </div>
         </div>
 
         <div class="profile-links">
@@ -95,7 +99,7 @@
         line-height: 1.5;
     }
 
-    @media (max-width: 767px) {
+    @media (width < 768px) {
         .identity {
             flex-direction: column;
             gap: 0.3125rem;
@@ -107,6 +111,19 @@
 
         .description {
             font-size: 1.0625rem;
+        }
+
+        .download-action {
+            flex-basis: 100%;
+        }
+
+        .download-action .button {
+            padding-inline: 0;
+            border-color: transparent;
+            background: transparent;
+            font-weight: 400;
+            text-decoration: underline;
+            text-underline-offset: 0.22em;
         }
     }
 </style>
