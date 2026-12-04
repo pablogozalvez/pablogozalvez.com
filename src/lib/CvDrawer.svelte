@@ -175,8 +175,7 @@
             <!-- svelte-ignore a11y_no_noninteractive_tabindex (Permite desplazar el resumen con el teclado.) -->
             <div class="cv-summary" role="region" aria-labelledby="cv-summary-name" tabindex="0">
                 <h3 class="cv-summary-name" id="cv-summary-name">{$t("hero.title")}</h3>
-                <p class="cv-summary-role">{$t("hero.role")}</p>
-                <p class="cv-summary-meta">{$t("hero.location")}</p>
+                <p class="cv-summary-role">{$t("hero.role")} <span aria-hidden="true">|</span> {$t("hero.location")}</p>
 
                 <section class="cv-summary-section">
                     <h4>{$t("cv.index.experience")}</h4>

@@ -47,8 +47,8 @@
         "cv": "CV"
     },
     "seo": {
-        "cvDescription": "CV de Pablo Gozálvez, ingeniero de backend Java en Alicante. Desarrollo aplicaciones con Spring y servicios SOAP para una plataforma de venta de billetes de tren.",
-        "description": "Ingeniero de software en Alicante. Trabajo en Accenture con Java, Spring y APIs REST y SOAP. Consulta mi CV, experiencia y proyectos.",
+        "cvDescription": "CV de Pablo Gozálvez, desarrollador backend Java en Alicante. Experiencia en venta de billetes de tren, servicios SOAP para agencias de viajes y soporte en producción.",
+        "description": "Soy ingeniero de software en Alicante. Trabajo en Accenture con Java y Spring en aplicaciones de venta de billetes de tren. Aquí puedes ver mi CV y mis proyectos.",
         "imageAlt": "Pablo Gozálvez, ingeniero de software especializado en backend Java, con capturas de OutReal y de los recorridos virtuales de guiado intrahospitalario."
     },
     "hero": {
@@ -56,12 +56,12 @@
         "role": "Ingeniero de software / Backend Java",
         "specialty": "Ingeniero de backend Java",
         "location": "Alicante, España",
-        "subtitle": "Desarrollo y mantengo aplicaciones con Java y Spring en Accenture. Trabajo con APIs REST y SOAP, optimizo consultas SQL y resuelvo incidencias en producción."
+        "subtitle": "Trabajo en Accenture, donde desarrollo y mantengo aplicaciones de venta de billetes de tren con Java y Spring."
     },
     "about": {
         "title": "Sobre mí",
         "p1": "Empecé haciendo programas por mi cuenta y acabé dedicándome a esto. Me gusta entender cómo funcionan las cosas y tener margen para probar ideas, ya sea en una aplicación, una herramienta o un videojuego.",
-        "p2": "Ahora trabajo en Accenture, desarrollando y manteniendo aplicaciones con Java y Spring. Mi día a día incluye trabajar con APIs REST y SOAP, revisar consultas SQL y resolver incidencias en producción. También estoy cursando la especialización en Inteligencia Artificial y Big Data.",
+        "p2": "Parte de mi trabajo está en los servicios que usan las agencias de viajes para vender billetes. En mi día a día trabajo con APIs REST y SOAP, reviso consultas SQL y resuelvo incidencias en producción. También estoy cursando la especialización en Inteligencia Artificial y Big Data.",
         "viewExperience": "Ver mi experiencia profesional",
         "trackRecord": "Siempre acabo con algún proyecto entre manos. Aquí he reunido varios: aplicaciones, herramientas y juegos en los que he trabajado."
     },
@@ -88,10 +88,10 @@
                 "dates": "jun. 2025 – actualidad",
                 "location": "Alicante / remoto",
                 "details": [
-                    "Desarrollo y mantengo servicios SOAP para una plataforma de venta de billetes de tren que utilizan más de 500 agencias de viajes.",
-                    "Desarrollé desde cero un servicio de respaldo para volver a comprar exactamente el mismo billete en el sistema anterior en caso de rollback.",
-                    "Desarrollo y mantenimiento de aplicaciones empresariales con Java, JSP y Spring Framework.",
-                    "Diagnóstico y resolución de incidencias de producción en servicios backend, APIs e integraciones con bases de datos."
+                    "Desarrollo y mantengo aplicaciones de venta de billetes y sus servicios backend con Java, Spring Framework y JSP.",
+                    "Desarrollo y mantengo los servicios SOAP del canal de agencias de viajes de una plataforma de venta de billetes de tren que utilizan más de 500 agencias.",
+                    "Desarrollé desde cero un servicio que vuelve a comprar el mismo billete en el sistema anterior cuando hay que revertir una operación.",
+                    "Diagnostico y resuelvo incidencias en producción en las aplicaciones de venta de billetes, las APIs y las integraciones con bases de datos."
                 ]
             },
             "university": {

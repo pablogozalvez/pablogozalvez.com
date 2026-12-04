@@ -16,13 +16,8 @@
 </script>
 
 <div class="cv-body">
-    <div class="cv-identity">
-        <div>
-            <h1 class="cv-name">{$t("cv.heading")}</h1>
-            <p class="cv-role">{$t("hero.role")}</p>
-        </div>
-        <p>{$t("hero.location")}</p>
-    </div>
+    <h1 class="cv-name">{$t("cv.heading")}</h1>
+    <p class="cv-role">{$t("hero.role")} <span aria-hidden="true">|</span> {$t("hero.location")}</p>
 
     <div class="cv-links">
         <a href="mailto:pablogozalvezr@gmail.com">{$t("contact.form.email")}</a>
@@ -102,13 +97,6 @@
         width: min(53.75rem, calc(100% - 2.625rem));
         margin-inline: auto;
         padding-block: clamp(2rem, 5vw, 3.75rem) 3.25rem;
-    }
-
-    .cv-identity {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 1rem;
     }
 
     .cv-name {
@@ -220,14 +208,6 @@
     }
 
     @media (max-width: 767px) {
-        .cv-identity {
-            display: block;
-        }
-
-        .cv-identity > p {
-            margin-top: 0.25rem;
-        }
-
         .cv-download {
             margin-inline-start: 0;
         }

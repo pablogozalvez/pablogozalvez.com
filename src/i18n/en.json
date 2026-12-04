@@ -47,8 +47,8 @@
         "cv": "CV"
     },
     "seo": {
-        "cvDescription": "Pablo Gozálvez’s CV: Java backend engineer in Alicante with experience building Spring applications and SOAP services for a rail ticketing platform.",
-        "description": "Software engineer based in Alicante, working with Java, Spring, REST and SOAP APIs at Accenture. Explore my CV, experience and projects.",
+        "cvDescription": "Pablo Gozálvez’s CV. Java backend developer in Alicante with experience in rail ticketing, SOAP integrations for travel agencies and production support.",
+        "description": "I'm a software engineer in Alicante. I work on rail ticketing applications with Java and Spring at Accenture. Here you'll find my CV and personal projects.",
         "imageAlt": "Pablo Gozálvez, Java backend software engineer, with screenshots of OutReal and the virtual hospital navigation tours."
     },
     "hero": {
@@ -56,12 +56,12 @@
         "role": "Software Engineer / Java Backend",
         "specialty": "Java Backend Engineer",
         "location": "Alicante, Spain",
-        "subtitle": "I develop and maintain applications with Java and Spring at Accenture. I work with REST and SOAP APIs, optimize SQL queries and fix production issues."
+        "subtitle": "I work at Accenture, where I develop and maintain rail ticketing applications with Java and Spring."
     },
     "about": {
         "title": "About me",
         "p1": "I started making programs on my own and ended up doing this for a living. I like understanding how things work and having room to try out ideas, whether in an application, a tool or a game.",
-        "p2": "I now work at Accenture, developing and maintaining Java and Spring applications. My day-to-day work includes REST and SOAP APIs, reviewing SQL queries and fixing production issues. I'm also taking a specialization course in Artificial Intelligence and Big Data.",
+        "p2": "Part of my work is on the services travel agencies use to sell train tickets. Day to day, I work with REST and SOAP APIs, review SQL queries and fix production issues. I'm also studying Artificial Intelligence and Big Data.",
         "viewExperience": "View my work experience",
         "trackRecord": "I always seem to have a project on the go. Here are a few of them: applications, tools and games I've worked on."
     },
@@ -88,10 +88,10 @@
                 "dates": "Jun 2025 – Present",
                 "location": "Alicante / Remote",
                 "details": [
-                    "Built and maintained SOAP services for a rail ticketing platform used by more than 500 travel agencies.",
-                    "Developed a fallback service from scratch to repurchase the exact same ticket in the legacy system during a rollback.",
-                    "Developed and maintained enterprise applications using Java, JSP, and Spring Framework.",
-                    "Diagnosed and resolved production issues across backend services, APIs, and database integrations."
+                    "Developed and maintained ticket sales applications and their supporting backend services using Java, Spring Framework, and JSP.",
+                    "Built and maintained SOAP services for the travel agency sales channel of a rail ticketing platform used by more than 500 agencies.",
+                    "Built a fallback service from scratch that repurchases the same ticket in the legacy system during a rollback.",
+                    "Diagnosed and resolved production issues across ticket sales applications, APIs, and database integrations."
                 ]
             },
             "university": {
