@@ -8,7 +8,8 @@
     const { locale, t } = getI18n();
     $: isSpanish = $locale === "es";
     $: socialImage = `${SITE_URL}/img/meta/og-image-${isSpanish ? "es" : "en"}.png`;
-    $: profileTitle = $t("hero.title") + " | " + $t("hero.role");
+    $: name = $t("hero.title");
+    $: profileTitle = name + " | " + $t("hero.role");
     $: title = isCvPage ? "CV | " + profileTitle : profileTitle;
     $: description = $t(isCvPage ? "seo.cvDescription" : "seo.description");
     $: path = isCvPage ? "/cv" : "/";
@@ -17,15 +18,26 @@
     $: alternateLocale = isSpanish ? "en_US" : "es_ES";
     $: imageAlt = $t("seo.imageAlt");
 
-    $: personSchema = {
-        "@context": "https://schema.org",
+    $: person = {
         "@type": "Person",
         "@id": `${SITE_URL}/#pablo-gozalvez`,
-        name: "Pablo Gozalvez",
-        alternateName: "Pablo Gozálvez",
+        name,
+        alternateName: "Pablo Gozalvez",
+        givenName: "Pablo",
+        familyName: "Gozálvez",
         url: `${SITE_URL}/`,
         jobTitle: $t("hero.role"),
         description,
+        worksFor: {
+            "@type": "Organization",
+            name: "Accenture",
+            url: "https://www.accenture.com/",
+        },
+        alumniOf: {
+            "@type": "EducationalOrganization",
+            name: "IES San Vicente",
+        },
+        knowsLanguage: ["es", "ca-valencia", "en"],
         address: {
             "@type": "PostalAddress",
             addressLocality: "Alicante",
@@ -50,15 +62,27 @@
         ],
     };
 
+    $: profileSchema = isCvPage
+        ? {
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            "@id": `${canonicalUrl}#profile`,
+            url: canonicalUrl,
+            name: title,
+            inLanguage: $locale,
+            mainEntity: person,
+        }
+        : { "@context": "https://schema.org", ...person };
+
     $: websiteSchema = {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: `${SITE_URL}/`,
-        name: "Pablo Gozalvez",
-        alternateName: "Pablo Gozálvez Portfolio",
+        name,
+        alternateName: [person.alternateName, `${name} Portfolio`],
         inLanguage: ["en", "es"],
-        author: { "@id": `${SITE_URL}/#pablo-gozalvez` },
+        author: { "@id": person["@id"] },
     };
 </script>
 
@@ -72,7 +96,7 @@
     <link rel="alternate" hreflang="x-default" href={SITE_URL + localizePath(path, "en")} />
 
     <!-- Open Graph -->
-    <meta property="og:site_name" content="Pablo Gozalvez" />
+    <meta property="og:site_name" content={name} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={alternateLocale} />
@@ -93,7 +117,7 @@
     <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:image:alt" content={imageAlt} />
 
-    {@html `<script type="application/ld+json">${JSON.stringify(personSchema)}</script>`}
+    {@html `<script type="application/ld+json">${JSON.stringify(profileSchema)}</script>`}
     {#if !isSpanish && !isCvPage}
         {@html `<script type="application/ld+json">${JSON.stringify(websiteSchema)}</script>`}
     {/if}
